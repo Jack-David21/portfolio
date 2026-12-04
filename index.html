@@ -21,18 +21,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Satisfy&amp;family=Pacifico&amp;family=Playfair+Display:ital@1&amp;family=Nunito:wght@200&amp;family=Kavivanar&amp;family=Kalam&amp;family=Klee+One&amp;family=Nanum+Pen+Script&amp;family=Aref+Ruqaa&amp;family=Long+Cang&amp;family=Gurajada&amp;family=Mynerve&amp;family=Galada&amp;family=Amatic+SC:wght@700&amp;family=Sriracha&amp;family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FBFBFA}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FBFBFA;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,251,250,0.78) 0%,rgba(251,251,250,0.5) 38%,rgba(251,251,250,0.12) 68%,rgba(251,251,250,0) 100%)}
+.a-head{background:rgba(251,251,250,0.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(22,24,29,0.06)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head{background:rgba(251,251,250,0.94)}}
 section{scroll-margin-top:96px}
 /* the intro frost is painted with the page itself, so the home page never flashes before it */
 .a-frost{position:absolute;inset:0;background:rgba(251,251,250,0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-frost{background:rgba(251,251,250,0.94)}}
 /* phones: one-row header (Resume left, name right); section links hide, the page scrolls naturally */
-@media (max-width:640px){.a-bar{padding:16px 20px 26px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:128px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}}
+@media (max-width:640px){.a-bar{padding:12px 20px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:112px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}.a-veil{background:rgba(251,251,250,0.55)}}
 a{color:#16181D}a:hover{color:#2B50E8}
 .a-nav a{text-decoration:none;color:#4A4E57}
 .a-nav a:hover{color:#16181D}
-.a-card{transition:transform .35s ease,border-color .35s ease}
-.a-card:hover{transform:translateY(-4px);border-color:#16181D}
+.a-card{background:rgba(255,255,255,0.58);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,0.8);box-shadow:inset 0 1px 0 rgba(255,255,255,0.7),0 18px 50px -32px rgba(30,40,90,0.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1),background .5s ease}
+.a-card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.72);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 30px 70px -36px rgba(30,40,90,0.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-card{background:rgba(255,255,255,0.9)}}
 .a-btn{transition:background .25s ease,color .25s ease}
 .a-btn:hover{background:#2B50E8;color:#FFFFFF}
 .a-pill{transition:background .25s ease,color .25s ease,border-color .25s ease}
@@ -43,10 +48,11 @@ a{color:#16181D}a:hover{color:#2B50E8}
 <body>
 <div style="position: relative; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #16181D; background: #FBFBFA; overflow-x: hidden">
   <canvas data-ref="setCanvas" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0"></canvas>
+  <div class="a-veil" aria-hidden="true"></div>
 
   <div style="position: relative; z-index: 1">
-    <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(180deg, #FBFBFA 55%, rgba(251,251,250,0))">
-      <div class="a-nav a-bar" style="max-width: 1200px; margin: 0 auto; padding: 22px 32px 34px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <header class="a-head" style="position: fixed; top: 0; left: 0; right: 0; z-index: 40">
+      <div class="a-nav a-bar" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
       <nav data-ref="setNav" aria-label="Primary" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 14px; letter-spacing: 0.02em">
         <a class="a-link" href="#work-a">Work</a>
         <a class="a-link" href="#about-a">About</a>
@@ -68,7 +74,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px; border-top: 1px solid #E4E5E8">
+    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px; border-top: 1px solid rgba(22,24,29,0.07)">
       <div style="display: flex; flex-direction: column; gap: 20px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">An engineer who likes both the math and the metal.</h2>
       </div>
@@ -83,7 +89,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <section id="work-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid #E4E5E8">
+    <section id="work-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end">
         <div style="display: flex; flex-direction: column; gap: 16px">
           <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Projects</h2>
@@ -91,19 +97,19 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <a href="https://github.com/Jack-David21" target="_blank" rel="noopener" style="font-size: 15px">All projects on GitHub →</a>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-        <a class="a-card" href="https://github.com/Jack-David21/orchu" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border: 1px solid #E1E2E6; border-radius: 20px; background: rgba(255,255,255,0.82); text-decoration: none; color: #16181D">
+        <a class="a-card" href="https://github.com/Jack-David21/orchu" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Machine Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Orchestrix</span>
           <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">A multi-agent research intelligence platform. It discovers papers, analyses trends, generates citations, summarises literature and exports structured research artifacts.</span>
           <span style="margin-top: auto; font-size: 13px; color: #5F636C">Python · FastAPI · PostgreSQL · Ollama</span>
         </a>
-        <a class="a-card" href="https://github.com/Jack-David21/C-Neural-Network" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border: 1px solid #E1E2E6; border-radius: 20px; background: rgba(255,255,255,0.82); text-decoration: none; color: #16181D">
+        <a class="a-card" href="https://github.com/Jack-David21/C-Neural-Network" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Deep Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">C Neural Network</span>
           <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">A neural network designed for images, built in NumPy with im2col to turn convolutions into fast matrix multiplications.</span>
           <span style="margin-top: auto; font-size: 13px; color: #5F636C">Python · NumPy · im2col</span>
         </a>
-        <a class="a-card" href="https://github.com/Jack-David21/turbofan-service-centre" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border: 1px solid #E1E2E6; border-radius: 20px; background: rgba(255,255,255,0.82); text-decoration: none; color: #16181D">
+        <a class="a-card" href="https://github.com/Jack-David21/turbofan-service-centre" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Machine Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Turbofan Service Centre</span>
           <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">An API for predictive maintenance of NASA's turbofan engines.</span>
@@ -112,7 +118,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <section id="skills-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid #E4E5E8">
+    <section id="skills-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Three layers, one stack.</h2>
       </div>
@@ -132,11 +138,11 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <section id="certs-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid #E4E5E8">
+    <section id="certs-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Learning, verified.</h2>
       </div>
-      <a class="a-card" href="https://coursera.org/verify/specialization/6A1JL5BNOQ7N" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 32px; box-sizing: border-box; border: 1px solid #E1E2E6; border-radius: 20px; background: rgba(255,255,255,0.82); text-decoration: none; color: #16181D">
+      <a class="a-card" href="https://coursera.org/verify/specialization/6A1JL5BNOQ7N" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 32px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
         <span style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Stanford Online · Coursera</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Machine Learning Specialization</span>
@@ -145,7 +151,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </a>
     </section>
 
-    <section id="contact-a" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px; display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #E4E5E8">
+    <section id="contact-a" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px; display: flex; flex-direction: column; gap: 32px; border-top: 1px solid rgba(22,24,29,0.07)">
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; max-width: 14ch">Let's build something <span style="font-style: italic; color: #2B50E8">intelligent.</span></h2>
       <a href="mailto:jackiedav2108@gmail.com" style="font-size: 22px">jackiedav2108@gmail.com</a>
       <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
@@ -157,7 +163,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #5F636C; border-top: 1px solid #E4E5E8">
+    <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #5F636C; border-top: 1px solid rgba(22,24,29,0.07)">
       <span>© 2026 Jackson David Jebakumar R</span>
       <span>Designed &amp; built by me</span>
     </footer>
@@ -221,7 +227,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       ];
       const INK = '#18224A', WET = '#3F5AC2';
   
-            const canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
+          const canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
       // an even white frost in the home page's own colour: the site moves behind it only as soft, faint shapes
       const FROST = 'blur(30px) saturate(1.05)';
       root.insertAdjacentHTML('beforeend', `
@@ -311,14 +317,14 @@ a{color:#16181D}a:hover{color:#2B50E8}
           // one size for every greeting; it only steps down (for all that follow) if a line can't fit a narrow screen
           const base = Math.max(34, Math.min(W * 0.06, H * 0.12, 84));
           if (!W || !H) size();                                           // the window may report 0 before first layout
-          let fs = base * st.fit;
+            let fs = base * st.fit;
           [ink, wet].forEach((t) => { t.setAttribute('x', 0); t.setAttribute('y', 0); });
           setFs(fs, L);
           let b = ink.getBBox();
           if (W > 0 && b.width > W * 0.86) {
-            st.fit = Math.max(0.4, st.fit * (W * 0.86) / b.width);       // never collapse to nothing
-            fs = base * st.fit; setFs(fs, L); b = ink.getBBox();
-          }
+              st.fit = Math.max(0.4, st.fit * (W * 0.86) / b.width);       // never collapse to nothing
+              fs = base * st.fit; setFs(fs, L); b = ink.getBBox();
+            }
           // centre the drawn letters themselves, not the font's baseline box (script swashes and accents vary)
           const ox = -(b.x + b.width / 2), oy = -(b.y + b.height / 2);
           [ink, wet].forEach((t) => { t.setAttribute('x', ox.toFixed(2)); t.setAttribute('y', oy.toFixed(2)); });
@@ -518,97 +524,83 @@ a{color:#16181D}a:hover{color:#2B50E8}
       this.startIntro();
       const c = this.cv; if (!c) return;
       const ctx = c.getContext('2d');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let W = 0, H = 0, layers = [], edges = [], pulses = [];
-      const mouse = { x: -9999, y: -9999 };
-      const sizes = [4, 7, 10, 12, 10, 7, 3];
+  
+      // A soft, slowly drifting colour field, like a modern OS wallpaper.
+      // It is drawn at 1/5 resolution and stretched by the browser, which is what makes the colours melt into each other.
+      const RES = 0.2;
+      let W = 0, H = 0, cw = 0, ch = 0;
+      // each light: two colours (top of page -> bottom of page), a home position, an orbit, and how it moves with scroll
+      const LIGHTS = [
+        { a: [43, 80, 232],  b: [40, 190, 210], x: 0.80, y: 0.16, r: 0.46, ox: 0.06, oy: 0.05, sp: 0.050, ph: 0.0, sx: -0.10, sy: 0.30 },
+        { a: [124, 92, 255], b: [255, 111, 181], x: 0.62, y: 0.55, r: 0.40, ox: 0.08, oy: 0.06, sp: 0.037, ph: 1.7, sx: 0.12, sy: -0.20 },
+        { a: [255, 111, 181], b: [255, 159, 90], x: 0.95, y: 0.86, r: 0.38, ox: 0.05, oy: 0.07, sp: 0.043, ph: 3.1, sx: -0.18, sy: -0.25 },
+        { a: [51, 199, 214], b: [124, 92, 255],  x: 0.30, y: 1.05, r: 0.42, ox: 0.07, oy: 0.04, sp: 0.031, ph: 4.4, sx: 0.20, sy: -0.35 },
+        { a: [255, 179, 102], b: [43, 80, 232],  x: 0.50, y: -0.10, r: 0.34, ox: 0.09, oy: 0.03, sp: 0.027, ph: 5.6, sx: 0.05, sy: 0.25 }
+      ];
+      const mouse = { x: 0.7, y: 0.4, tx: 0.7, ty: 0.4, on: 0 };
+      const mix = (u, v, k) => [0, 1, 2].map((i) => Math.round(u[i] + (v[i] - u[i]) * k));
   
       const build = () => {
         W = window.innerWidth; H = window.innerHeight;
-        c.width = W * dpr; c.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const band = Math.min(H, 900), top = (Math.min(H, 1100) - band) / 2 + 40;
-        layers = sizes.map((n, i) => {
-          const x = W * (0.42 + 0.52 * i / (sizes.length - 1));
-          return Array.from({ length: n }, (_, j) => ({
-            x: x + Math.sin(i * 3.1 + j * 1.7) * 14,
-            y: top + band * ((j + 0.5) / n),
-            phase: Math.random() * Math.PI * 2
-          }));
-        });
-        edges = [];
-        for (let i = 0; i < layers.length - 1; i++)
-          layers[i].forEach((a) => layers[i + 1].forEach((b) => { if (Math.random() < 0.55) edges.push([a, b, i]); }));
-        pulses = Array.from({ length: 18 }, () => ({
-          path: layers.map((l) => l[Math.floor(Math.random() * l.length)]),
-          off: Math.random(), speed: 0.05 + Math.random() * 0.05
-        }));
+        cw = Math.max(64, Math.round(W * RES)); ch = Math.max(64, Math.round(H * RES));
+        c.width = cw; c.height = ch;
       };
-  
       const progress = () => {
         const se = document.scrollingElement || document.documentElement;
         const max = se.scrollHeight - window.innerHeight;
         return max > 4 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       };
+      const ease = (x) => x * x * (3 - 2 * x);
   
-      const accent = () => '#2B50E8';
-  
+      let last = 0;
       const draw = (t) => {
-        const p = progress();
-        const shift = -p * W * 0.28;          // network drifts left as you scroll
-        const reveal = 0.35 + p * 0.65;       // deeper layers fade in with progress
-        ctx.clearRect(0, 0, W, H);
-        ctx.save(); ctx.translate(shift, -p * 60);
-  
-        edges.forEach(([a, b, i]) => {
-          const layerVis = Math.max(0, Math.min(1, reveal * sizes.length - i));
-          ctx.strokeStyle = `rgba(22,24,29,${0.07 * layerVis})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        });
-  
-        const col = accent();
-        pulses.forEach((pl) => {
-          const k = ((t * 0.001 * pl.speed * (1 + p * 3) + pl.off + p * 2) % 1) * (pl.path.length - 1);
-          const i = Math.floor(k), f = k - i, a = pl.path[i], b = pl.path[i + 1];
-          if (!b) return;
-          const x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
-          ctx.strokeStyle = col; ctx.globalAlpha = 0.55;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
-          ctx.globalAlpha = 1; ctx.fillStyle = col;
-          ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
-        });
-  
-        layers.forEach((l, i) => l.forEach((n) => {
-          const d = Math.hypot(n.x + shift - mouse.x, n.y - p * 60 - mouse.y);
-          const near = Math.max(0, 1 - d / 160);
-          const breathe = 0.5 + 0.5 * Math.sin(t * 0.0012 + n.phase);
-          const r = 3 + near * 4 + breathe * 0.8;
-          ctx.fillStyle = near > 0.05 ? col : '#FBFBFA';
-          ctx.strokeStyle = near > 0.05 ? col : 'rgba(22,24,29,0.35)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }));
-        ctx.restore();
         if (!reduce) this.raf = requestAnimationFrame(draw);
+        if (t - last < 30) return;                       // ~30 fps is plenty for slow light, and kind to batteries
+        last = t;
+        const p = ease(progress()), s = t * 0.001;
+        const big = Math.max(cw, ch);
+        ctx.clearRect(0, 0, cw, ch);
+        LIGHTS.forEach((L) => {
+          const x = (L.x + L.ox * Math.sin(s * L.sp * 6.283 + L.ph) + L.sx * p) * cw;
+          const y = (L.y + L.oy * Math.cos(s * L.sp * 5.1 + L.ph) + L.sy * p) * ch;
+          const r = L.r * big * (1 + 0.06 * Math.sin(s * L.sp * 4 + L.ph));
+          const [cr, cg, cb] = mix(L.a, L.b, p);
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(${cr},${cg},${cb},0.55)`);
+          g.addColorStop(0.45, `rgba(${cr},${cg},${cb},0.22)`);
+          g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+        });
+        // a gentle light that follows the pointer
+        mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+        mouse.on += ((mouse.active ? 1 : 0) - mouse.on) * 0.04;
+        if (mouse.on > 0.01) {
+          const mx = mouse.x * cw, my = mouse.y * ch, mr = big * 0.22;
+          const g = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
+          g.addColorStop(0, `rgba(160,140,255,${0.32 * mouse.on})`);
+          g.addColorStop(1, 'rgba(160,140,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+        }
       };
   
-      this.onResize = () => build();
-      this.onMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+      this.onResize = () => { build(); last = 0; if (reduce) draw(performance.now()); };
+      this.onMove = (e) => { mouse.tx = e.clientX / W; mouse.ty = e.clientY / H; mouse.active = true; };
+      this.onLeave = () => { mouse.active = false; };
       window.addEventListener('resize', this.onResize);
-      window.addEventListener('mousemove', this.onMove);
-      if (reduce) window.addEventListener('scroll', this.onScroll = () => draw(0));
+      window.addEventListener('pointermove', this.onMove);
+      document.addEventListener('pointerleave', this.onLeave);
+      if (reduce) window.addEventListener('scroll', this.onScroll = () => { last = 0; draw(performance.now()); }, { passive: true });
       build();
-      this.raf = requestAnimationFrame(draw);
+      if (reduce) draw(1000); else this.raf = requestAnimationFrame(draw);
     }
   
     componentWillUnmount() {
       if (this.endIntro) this.endIntro();
       cancelAnimationFrame(this.raf);
       window.removeEventListener('resize', this.onResize);
-      window.removeEventListener('mousemove', this.onMove);
+      window.removeEventListener('pointermove', this.onMove);
+      document.removeEventListener('pointerleave', this.onLeave);
       if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
     }
   
