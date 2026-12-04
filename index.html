@@ -23,6 +23,8 @@
 <style>
 body{margin:0;background:#FBFBFA}
 section{scroll-margin-top:96px}
+/* phones: one-row header (Resume left, name right); section links hide, the page scrolls naturally */
+@media (max-width:640px){.a-bar{padding:16px 20px 26px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:128px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}}
 a{color:#16181D}a:hover{color:#2B50E8}
 .a-nav a{text-decoration:none;color:#4A4E57}
 .a-nav a:hover{color:#16181D}
@@ -40,19 +42,19 @@ a{color:#16181D}a:hover{color:#2B50E8}
 
   <div style="position: relative; z-index: 1">
     <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: linear-gradient(180deg, #FBFBFA 55%, rgba(251,251,250,0))">
-      <div class="a-nav" style="max-width: 1200px; margin: 0 auto; padding: 22px 32px 34px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div class="a-nav a-bar" style="max-width: 1200px; margin: 0 auto; padding: 22px 32px 34px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
       <nav data-ref="setNav" aria-label="Primary" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 14px; letter-spacing: 0.02em">
-        <a href="#work-a">Work</a>
-        <a href="#about-a">About</a>
-        <a href="#skills-a">Skills</a>
-        <a href="#contact-a">Contact</a>
+        <a class="a-link" href="#work-a">Work</a>
+        <a class="a-link" href="#about-a">About</a>
+        <a class="a-link" href="#skills-a">Skills</a>
+        <a class="a-link" href="#contact-a">Contact</a>
         <a class="a-pill" href="https://drive.google.com/file/d/1qVgUT318AGGYI-i3hADkmlyjkH80pdP1/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D">Resume</a>
       </nav>
-      <a data-ref="setName" href="#top" style="font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 26px); color: #16181D; text-decoration: none; white-space: nowrap"><span data-jack>Jack</span><span data-rest>son David Jebakumar R</span></a>
+      <a data-ref="setName" href="#top" class="a-name" style="font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 26px); color: #16181D; text-decoration: none; white-space: nowrap"><span data-jack>Jack</span><span data-rest>son David Jebakumar R</span></a>
       </div>
     </header>
 
-    <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 200px 32px 160px; display: flex; flex-direction: column; gap: 32px">
+    <section id="top" class="a-hero" style="max-width: 1200px; margin: 0 auto; padding: 200px 32px 160px; display: flex; flex-direction: column; gap: 32px">
       <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #4A4E57">· Engineer ·</p>
       <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 12ch">Imagined with wonder, <span style="font-style: italic; color: #2B50E8">built with logic.</span></h1>
       <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #4A4E57">I build ML models and neural networks, learn FPGA engineering, and get into side quests like computer graphics and animation.</p>
