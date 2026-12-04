@@ -34,7 +34,8 @@ body,.a-card,.a-pill,.a-btn{transition:background-color .6s ease,color .6s ease,
 .a-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s ease}
 .a-switch[aria-checked="true"] .a-knob{transform:translateX(16px);box-shadow:inset -5px -3px 0 0 #C9BEFF,0 1px 3px rgba(0,0,0,0.35)}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
 .a-hero{position:relative}
 .a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bg-rgb),0.9) 0%,rgba(var(--bg-rgb),0.72) 36%,rgba(var(--bg-rgb),0.22) 62%,rgba(var(--bg-rgb),0) 82%)}
 /* header: no bar, no line. Once you scroll, a blur fades in that dissolves downward into the page */
@@ -42,22 +43,25 @@ body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-f
 .a-head.is-scrolled::before{opacity:1}
 .a-head>*{position:relative}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head::before{background:linear-gradient(180deg,rgba(var(--bg-rgb),0.95) 0%,rgba(var(--bg-rgb),0.7) 60%,rgba(var(--bg-rgb),0) 100%)}}
+.a-bar{padding:max(18px,env(safe-area-inset-top)) max(32px,env(safe-area-inset-right)) 18px max(32px,env(safe-area-inset-left)) !important}
 section{scroll-margin-top:96px}
 /* the intro frost is painted with the page itself, so the home page never flashes before it */
 .a-frost{position:absolute;inset:0;background:rgba(var(--bg-rgb),0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-frost{background:rgba(var(--bg-rgb),0.94)}}
 /* phones: one-row header (Resume left, name right); section links hide, the page scrolls naturally */
-@media (max-width:640px){.a-bar{padding:12px 20px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:112px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}.a-veil{background:linear-gradient(180deg,rgba(var(--bg-rgb),0.78) 0%,rgba(var(--bg-rgb),0.7) 55%,rgba(var(--bg-rgb),0.25) 100%)}}
-a{color:var(--ink)}a:hover{color:var(--accent)}
+@media (max-width:640px){.a-bar{padding:max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left)) !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:112px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px;padding-left:max(20px,env(safe-area-inset-left)) !important;padding-right:max(20px,env(safe-area-inset-right)) !important}footer{padding-left:20px !important;padding-right:20px !important}.a-veil{background:linear-gradient(180deg,rgba(var(--bg-rgb),0.78) 0%,rgba(var(--bg-rgb),0.7) 55%,rgba(var(--bg-rgb),0.25) 100%)}}
+a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
 .a-nav a{text-decoration:none;color:var(--muted)}
-.a-nav a:hover{color:var(--ink)}
+@media (hover:hover){.a-nav a:hover{color:var(--ink)}}
 .a-card{background:rgba(var(--glass-rgb),0.58);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(var(--glass-rgb),0.8);box-shadow:inset 0 1px 0 rgba(var(--glass-rgb),0.7),0 18px 50px -32px rgba(var(--shade-rgb),0.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1),background .5s ease}
-.a-card:hover{transform:translateY(-6px);background:rgba(var(--glass-rgb),0.72);box-shadow:inset 0 1px 0 rgba(var(--glass-rgb),0.8),0 30px 70px -36px rgba(var(--shade-rgb),0.45)}
+@media (hover:hover){.a-card:hover{transform:translateY(-6px);background:rgba(var(--glass-rgb),0.72);box-shadow:inset 0 1px 0 rgba(var(--glass-rgb),0.8),0 30px 70px -36px rgba(var(--shade-rgb),0.45)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-card{background:rgba(var(--glass-rgb),0.9)}}
 .a-btn{transition:background .25s ease,color .25s ease}
-.a-btn:hover{background:var(--accent);color:var(--on-ink)}
+@media (hover:hover){.a-btn:hover{background:var(--accent);color:var(--on-ink)}}
 .a-pill{transition:background .25s ease,color .25s ease,border-color .25s ease}
-.a-pill:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (hover:hover){.a-pill:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}}
+.a-card:active{transform:scale(.985)}.a-btn:active,.a-pill:active,.a-switch:active{transform:scale(.96)}
+.a-btn,.a-pill{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .2s ease}
 </style>
 <noscript><style>[data-ref="setIntro"]{display:none!important}</style></noscript>
 </head>
@@ -91,7 +95,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
       </div>
     </section>
 
-    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px">
+    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 64px">
       <div style="display: flex; flex-direction: column; gap: 20px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">An engineer who likes both the math and the metal.</h2>
       </div>
@@ -113,7 +117,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
         </div>
         <a href="https://github.com/Jack-David21" target="_blank" rel="noopener" style="font-size: 15px">All projects on GitHub →</a>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
         <a class="a-card" href="https://github.com/Jack-David21/orchu" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: var(--ink)">
           <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Machine Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Orchestrix</span>
@@ -139,7 +143,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
       <div style="display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Three layers, one stack.</h2>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
         <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--ink)">
           <h3 style="margin: 0; font-size: 18px; font-weight: 600">Machine learning</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.9; color: var(--body)">Python · NumPy · Pandas · scikit-learn · TensorFlow · Keras · Neural networks</p>
@@ -511,7 +515,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
   
       let ty = null;
       const onWheel = (e) => { if (e.deltaY > 4) exit(); };
-      const onKey = (e) => { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter'].includes(e.key)) { e.preventDefault(); exit(); } };
+      const onKey = (e) => { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); exit(); } };
       const onTs = (e) => { ty = e.touches[0].clientY; };
       const onTm = (e) => { if (ty !== null && ty - e.touches[0].clientY > 24) exit(); };
       const detach = () => {
@@ -631,14 +635,26 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
   
       // ---- screen mapping
       let W = 0, H = 0, dpr = 1, k = 1, GY = 0, AX = 0.66;
+      // Phones grow and shrink the visible height as the address bar slides away while scrolling.
+      // Sizing to the *largest* viewport height (100lvh) keeps the scene still instead of jumping.
+      const probe = document.createElement('div');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+      document.body.appendChild(probe);
+      this.storyProbe = probe;
+      let lite = (window.innerWidth < 760) || ((navigator.hardwareConcurrency || 8) <= 4);
       const size = () => {
-        W = window.innerWidth; H = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const nw = window.innerWidth, nh = Math.max(probe.offsetHeight || 0, window.innerHeight);
+        if (nw === W && Math.abs(nh - H) < 2 && c.width) return false;   // address-bar wiggle: nothing to do
+        W = nw; H = nh;
+        dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.5);
         c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+        c.style.height = H + 'px';
         const phone = W < 760;
         k = (H / 900) * (phone ? 0.82 : 1.22);
         GY = H * (phone ? 0.93 : 0.91);
         AX = phone ? 0.58 : 0.68;
+        return true;
       };
       let cam = 1430;
       const X = (wx, d = 1) => W * AX + (wx - cam * d) * k;
@@ -767,7 +783,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
         ctx.translate(sx, sy); ctx.scale(k, k);
         const robe = ctx.createLinearGradient(0, -230, 0, 0);
         robe.addColorStop(0, rgba(P.god, 0.98 * a)); robe.addColorStop(0.7, rgba(P.god, 0.75 * a)); robe.addColorStop(1, rgba(P.god, 0));
-        ctx.shadowColor = rgba(P.glow, a); ctx.shadowBlur = 38;
+        if (!lite) { ctx.shadowColor = rgba(P.glow, a); ctx.shadowBlur = 38; }
         ctx.fillStyle = robe;
         ctx.beginPath(); ctx.arc(0, -214, 14, 0, TAU); ctx.fill();
         ctx.beginPath();
@@ -1002,7 +1018,8 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
   
         // drifting points of light in the garden
         ctx.save(); ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-        motes.forEach((m) => {
+        motes.forEach((m, mi) => {
+          if (lite && mi % 2) return;
           const sx = X(m.x + Math.sin(t * m.sp * 0.5 + m.ph) * 30, 0.95), sy = Y(m.y + Math.cos(t * m.sp * 0.7 + m.ph) * 16);
           if (sx < -20 || sx > W + 20) return;
           const a = (0.5 + 0.5 * Math.sin(t * 2 * m.sp + m.ph)) * (1 - fall * 0.7) * (dark ? 0.9 : 0.55);
@@ -1041,17 +1058,23 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
         const max = se.scrollHeight - window.innerHeight;
         return max > 4 ? clamp(window.scrollY / max) : 0;
       };
-      let last = 0;
+      let last = 0, lastDraw = 0, slow = 0, frames = 0;
       const loop = (now) => {
         this.raf = requestAnimationFrame(loop);
         const dt = Math.min(64, now - (last || now)); last = now;
         const target = progress();
         state.s += (target - state.s) * (1 - Math.exp(-dt / 260));
+        if (lite && now - lastDraw < 31) return;                 // phones and small machines: a calm 30 fps
+        const t0 = performance.now();
         render(state.s, now / 1000);
+        lastDraw = now;
+        // if drawing is slow on this device, step down to the lighter mode once
+        if (!lite && ++frames > 30) { slow = slow * 0.9 + (performance.now() - t0) * 0.1; if (slow > 12) { lite = true; W = 0; size(); } }
       };
-      this.onResize = () => { size(); if (reduce) render(progress(), 0); };
+      this.onResize = () => { if (size() && reduce) render(progress(), 0); };
       window.addEventListener('resize', this.onResize);
       size();
+      window.addEventListener('orientationchange', this.onResize);
       if (reduce) {
         this.onScroll = () => render(progress(), 0);
         window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -1080,6 +1103,8 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
       if (this.endIntro) this.endIntro();
       cancelAnimationFrame(this.raf);
       window.removeEventListener('resize', this.onResize);
+      window.removeEventListener('orientationchange', this.onResize);
+      if (this.storyProbe) this.storyProbe.remove();
       if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
       if (this.onHeadScroll) window.removeEventListener('scroll', this.onHeadScroll);
       if (this.themeSw) this.themeSw.removeEventListener('click', this.onThemeClick);
