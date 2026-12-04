@@ -23,6 +23,19 @@
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#FBFBFA;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.a-hero{position:relative}
+.a-viz{position:absolute;right:40px;top:170px;width:min(32vw,440px);pointer-events:none}
+.a-stage{perspective:1400px;padding:6% 0 2%}
+.a-plate{position:relative;aspect-ratio:1;border-radius:32px;transform:rotateX(54deg) rotateZ(-24deg);transform-style:preserve-3d;
+  background:linear-gradient(145deg,rgba(255,255,255,0.72),rgba(255,255,255,0.28));border:1px solid rgba(255,255,255,0.85);
+  box-shadow:0 60px 90px -50px rgba(40,50,120,0.45),inset 0 1px 0 rgba(255,255,255,0.9);will-change:transform}
+.a-plate canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:32px}
+.a-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:-4%;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#4A4E57;letter-spacing:.02em}
+.a-legend span{display:inline-flex;align-items:center;gap:6px}
+.a-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.a-legend .a-read{flex-basis:100%;justify-content:center;color:#5F636C;font-variant-numeric:tabular-nums}
+.a-legend b{font-weight:600;color:#16181D}
+@media (max-width:1180px){.a-viz{position:relative;right:auto;top:auto;width:min(74vw,420px);margin:8px auto 0}}
 .a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,251,250,0.78) 0%,rgba(251,251,250,0.5) 38%,rgba(251,251,250,0.12) 68%,rgba(251,251,250,0) 100%)}
 /* header: no bar, no line. Once you scroll, a blur fades in that dissolves downward into the page */
 .a-head::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-28px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,250,0.72) 0%,rgba(251,251,250,0.35) 55%,rgba(251,251,250,0) 100%);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}
@@ -61,7 +74,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <a class="a-link" href="#about-a">About</a>
         <a class="a-link" href="#skills-a">Skills</a>
         <a class="a-link" href="#contact-a">Contact</a>
-        <a class="a-pill" href="https://drive.google.com/file/d/1qVgUT318AGGYI-i3hADkmlyjkH80pdP1/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D">Resume</a>
+        <a class="a-pill" href="https://drive.google.com/file/d/15iB8dUoLx9bAM8XUbMbN9II8jyJ9hMdq/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D">Resume</a>
       </nav>
       <a data-ref="setName" href="#top" class="a-name" style="font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 26px); color: #16181D; text-decoration: none; white-space: nowrap"><span data-jack>Jack</span><span data-rest>son David Jebakumar R</span></a>
       </div>
@@ -74,6 +87,13 @@ a{color:#16181D}a:hover{color:#2B50E8}
       <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
         <a class="a-btn" href="#work-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #16181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500">View selected work</a>
         <a href="#contact-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D; text-decoration: none; font-size: 15px; font-weight: 500">Get in touch</a>
+      </div>
+      <div class="a-viz" aria-hidden="true">
+        <div class="a-stage"><div class="a-plate"><canvas data-ref="setViz"></canvas></div></div>
+        <div class="a-legend">
+          <span><i style="background:#2B50E8"></i>SGD</span><span><i style="background:#7C5CFF"></i>Momentum</span><span><i style="background:#FF5CA0"></i>Adam</span>
+          <span class="a-read">loss <b data-loss>0.0000</b> · step <b data-step>0</b></span>
+        </div>
       </div>
     </section>
 
@@ -162,7 +182,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <a href="https://leetcode.com/u/jackdavid2199/" target="_blank" rel="noopener">LeetCode</a>
         <a href="https://x.com/deadpig2108" target="_blank" rel="noopener">X</a>
         <a href="https://www.instagram.com/jack.david____/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://drive.google.com/file/d/1qVgUT318AGGYI-i3hADkmlyjkH80pdP1/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <a href="https://drive.google.com/file/d/15iB8dUoLx9bAM8XUbMbN9II8jyJ9hMdq/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
       </div>
     </section>
 
@@ -523,8 +543,180 @@ a{color:#16181D}a:hover{color:#2B50E8}
       this.introRaf = requestAnimationFrame(frame);
     }
   
+    // ---------- hero visual: three optimisers descending a loss landscape ----------
+    setViz = (el) => { this.vizCanvas = el; };
+  
+    startViz() {
+      const cv = this.vizCanvas; if (!cv) return;
+      const wrap = cv.closest('.a-viz'), plate = cv.closest('.a-plate');
+      const ctx = cv.getContext('2d');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lossEl = wrap.querySelector('[data-loss]'), stepEl = wrap.querySelector('[data-step]');
+  
+      // the loss surface: a deep global minimum, a shallower local one, and a gentle bowl
+      const f = (x, y) => 1.15
+        - 1.0 * Math.exp(-((x - 0.38) ** 2 / 0.09 + (y - 0.32) ** 2 / 0.06))
+        - 0.55 * Math.exp(-((x + 0.46) ** 2 / 0.05 + (y + 0.36) ** 2 / 0.07))
+        + 0.22 * (x * x + y * y) + 0.06 * Math.sin(3.2 * x) * Math.cos(2.6 * y);
+      const grad = (x, y) => { const h = 1e-3; return [(f(x + h, y) - f(x - h, y)) / (2 * h), (f(x, y + h) - f(x, y - h)) / (2 * h)]; };
+  
+      const OPT = [
+        { name: 'SGD', col: [43, 80, 232] },
+        { name: 'Momentum', col: [124, 92, 255] },
+        { name: 'Adam', col: [255, 92, 160] }
+      ];
+      let S = 0, dpr = 1, contours = null, start = [0.85, -0.8], runs = 0;
+  
+      const toPx = (x, y) => [(x + 1) / 2 * S, (1 - (y + 1) / 2) * S];
+  
+      // contour map, drawn once into an offscreen canvas (marching squares)
+      const drawContours = () => {
+        contours = document.createElement('canvas');
+        contours.width = S * dpr; contours.height = S * dpr;
+        const c = contours.getContext('2d'); c.scale(dpr, dpr);
+        const N = 90, vals = [];
+        let lo = Infinity, hi = -Infinity;
+        for (let j = 0; j <= N; j++) { vals[j] = []; for (let i = 0; i <= N; i++) { const v = f(-1 + 2 * i / N, -1 + 2 * j / N); vals[j][i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+        const L = 18, cell = S / N;
+        for (let k = 1; k < L; k++) {
+          const iso = lo + (hi - lo) * (k / L) ** 1.35, t = k / L;
+          // colour runs teal (low) -> blue -> violet -> pink (high)
+          const stops = [[40, 190, 210], [43, 80, 232], [124, 92, 255], [255, 111, 181]];
+          const u = t * (stops.length - 1), a = Math.floor(u), b = Math.min(stops.length - 1, a + 1), w = u - a;
+          const col = stops[a].map((v, n) => Math.round(v + (stops[b][n] - v) * w));
+          c.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.72 - t * 0.3})`;
+          c.lineWidth = k % 3 === 0 ? 1.1 : 0.6;
+          c.beginPath();
+          for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+            const v0 = vals[j][i], v1 = vals[j][i + 1], v2 = vals[j + 1][i + 1], v3 = vals[j + 1][i];
+            const code = (v0 > iso) | ((v1 > iso) << 1) | ((v2 > iso) << 2) | ((v3 > iso) << 3);
+            if (code === 0 || code === 15) continue;
+            const x = i * cell, yTop = S - j * cell, yBot = S - (j + 1) * cell;
+            const lerp = (p, q) => (iso - p) / (q - p);
+            const e = [
+              [x + cell * lerp(v0, v1), yTop],            // bottom edge in grid space (j)
+              [x + cell, yTop + (yBot - yTop) * lerp(v1, v2)],
+              [x + cell * lerp(v3, v2), yBot],
+              [x, yTop + (yBot - yTop) * lerp(v0, v3)]
+            ];
+            const seg = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 2], [0, 1]], 6: [[0, 2]], 7: [[3, 2]],
+                          8: [[2, 3]], 9: [[0, 2]], 10: [[0, 3], [1, 2]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[0, 3]] }[code];
+            seg.forEach(([p, q]) => { c.moveTo(e[p][0], e[p][1]); c.lineTo(e[q][0], e[q][1]); });
+          }
+          c.stroke();
+        }
+        // the true minimum, marked with a fine ring
+        const [mx, my] = toPx(0.38, 0.32);
+        c.strokeStyle = 'rgba(22,24,29,0.35)'; c.lineWidth = 1;
+        c.beginPath(); c.arc(mx, my, 6, 0, Math.PI * 2); c.stroke();
+      };
+  
+      const size = () => {
+        const w = plate.clientWidth; if (!w) return;
+        S = w; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = S * dpr; cv.height = S * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawContours();
+      };
+  
+      // a fresh run: all three optimisers start together from a high point
+      let state;
+      const reset = () => {
+        runs++;
+        const cands = [[0.86, -0.84], [-0.88, 0.82], [0.1, -0.92], [-0.9, -0.05], [0.9, 0.86], [-0.2, 0.92]];
+        start = cands[runs % cands.length];
+        state = { step: 0, phase: 'run', t: 0, fade: 1, ps: OPT.map(() => ({ x: start[0], y: start[1], vx: 0, vy: 0, m: [0, 0], v: [0, 0], trail: [[start[0], start[1]]], done: false })) };
+      };
+      const stepAll = () => {
+        state.step++;
+        state.ps.forEach((p, k) => {
+          if (p.done) return;
+          const [gx, gy] = grad(p.x, p.y);
+          if (k === 0) {                                  // plain SGD: small, steady steps
+            p.x -= 0.03 * gx; p.y -= 0.03 * gy;
+          } else if (k === 1) {                           // momentum: builds speed, can overshoot
+            p.vx = 0.88 * p.vx - 0.012 * gx; p.vy = 0.88 * p.vy - 0.012 * gy;
+            p.x += p.vx; p.y += p.vy;
+          } else {                                        // Adam: adaptive step per direction
+            const b1 = 0.9, b2 = 0.999, lr = 0.035, t = state.step;
+            p.m = [b1 * p.m[0] + (1 - b1) * gx, b1 * p.m[1] + (1 - b1) * gy];
+            p.v = [b2 * p.v[0] + (1 - b2) * gx * gx, b2 * p.v[1] + (1 - b2) * gy * gy];
+            const mh = p.m.map((m) => m / (1 - b1 ** t)), vh = p.v.map((v) => v / (1 - b2 ** t));
+            p.x -= lr * mh[0] / (Math.sqrt(vh[0]) + 1e-8); p.y -= lr * mh[1] / (Math.sqrt(vh[1]) + 1e-8);
+          }
+          p.x = Math.max(-1, Math.min(1, p.x)); p.y = Math.max(-1, Math.min(1, p.y));
+          const last = p.trail[p.trail.length - 1];
+          if (Math.hypot(p.x - last[0], p.y - last[1]) > 0.004) p.trail.push([p.x, p.y]);
+          if (Math.hypot(gx, gy) < 0.01 && Math.hypot(p.vx, p.vy) < 0.002 && state.step > 30) p.done = true;
+        });
+        if (state.ps.every((p) => p.done) || state.step > 420) { state.phase = 'hold'; state.t = 0; }
+      };
+  
+      const render = () => {
+        ctx.clearRect(0, 0, S, S);
+        if (contours) ctx.drawImage(contours, 0, 0, S, S);
+        state.ps.forEach((p, k) => {
+          const [r, g, b] = OPT[k].col;
+          // trail
+          ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.strokeStyle = `rgba(${r},${g},${b},${0.7 * state.fade})`;
+          ctx.beginPath();
+          p.trail.forEach(([x, y], n) => { const [px, py] = toPx(x, y); n ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+          ctx.stroke();
+          // glowing head
+          const [hx, hy] = toPx(p.x, p.y);
+          const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, 16);
+          glow.addColorStop(0, `rgba(${r},${g},${b},${0.45 * state.fade})`); glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(hx, hy, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(255,255,255,${state.fade})`; ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(${r},${g},${b},${state.fade})`; ctx.beginPath(); ctx.arc(hx, hy, 2.8, 0, Math.PI * 2); ctx.fill();
+        });
+        lossEl.textContent = Math.max(0, f(state.ps[2].x, state.ps[2].y)).toFixed(4);   // Adam's current loss
+        stepEl.textContent = String(state.step);
+      };
+  
+      // gentle 3D tilt that follows the pointer and the scroll
+      const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+      this.onVizMove = (e) => { tilt.tx = (e.clientX / window.innerWidth - 0.5); tilt.ty = (e.clientY / window.innerHeight - 0.5); };
+      window.addEventListener('pointermove', this.onVizMove);
+  
+      let visible = true, last = 0, acc = 0;
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver((en) => { visible = en[0].isIntersecting; }) : null;
+      if (io) io.observe(wrap);
+      this.vizIO = io;
+  
+      const loop = (t) => {
+        this.vizRaf = requestAnimationFrame(loop);
+        const dt = Math.min(64, t - (last || t)); last = t;
+        const hero = wrap.parentElement.getBoundingClientRect();
+        const out = Math.min(1, Math.max(0, -hero.top / (hero.height * 0.7)));
+        tilt.x += (tilt.tx - tilt.x) * 0.06; tilt.y += (tilt.ty - tilt.y) * 0.06;
+        plate.style.transform = `rotateX(${54 - tilt.y * 8 + out * 10}deg) rotateZ(${-24 + tilt.x * 10 + out * 18}deg)`;
+        wrap.style.opacity = String(1 - out);
+        if (!visible || !S) return;
+        if (state.phase === 'run') { acc += dt; while (acc > 28) { stepAll(); acc -= 28; if (state.phase !== 'run') break; } }
+        else if (state.phase === 'hold') { state.t += dt; if (state.t > 1800) { state.phase = 'fade'; state.t = 0; } }
+        else if (state.phase === 'fade') { state.t += dt; state.fade = Math.max(0, 1 - state.t / 700); if (state.fade <= 0) reset(); }
+        render();
+      };
+  
+      this.onVizResize = () => { size(); if (state) render(); };
+      window.addEventListener('resize', this.onVizResize);
+      size(); reset();
+      if (reduce) { while (state.phase === 'run') stepAll(); render(); return; }
+      this.vizRaf = requestAnimationFrame(loop);
+    }
+  
+    stopViz() {
+      cancelAnimationFrame(this.vizRaf);
+      if (this.vizIO) this.vizIO.disconnect();
+      window.removeEventListener('pointermove', this.onVizMove);
+      window.removeEventListener('resize', this.onVizResize);
+    }
+  
     componentDidMount() {
       this.startIntro();
+      this.startViz();
       const c = this.cv; if (!c) return;
       const ctx = c.getContext('2d');
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -608,6 +800,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
   
     componentWillUnmount() {
       if (this.endIntro) this.endIntro();
+      this.stopViz();
       cancelAnimationFrame(this.raf);
       window.removeEventListener('resize', this.onResize);
       window.removeEventListener('pointermove', this.onMove);
@@ -617,7 +810,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
     }
   
     renderVals() {
-      return { setCanvas: this.setCanvas, setIntro: this.setIntro, setNav: this.setNav, setName: this.setName };
+      return { setCanvas: this.setCanvas, setIntro: this.setIntro, setNav: this.setNav, setName: this.setName, setViz: this.setViz };
     }
   }
   
