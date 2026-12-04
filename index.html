@@ -23,6 +23,9 @@
 <style>
 body{margin:0;background:#FBFBFA}
 section{scroll-margin-top:96px}
+/* the intro frost is painted with the page itself, so the home page never flashes before it */
+.a-frost{position:absolute;inset:0;background:rgba(251,251,250,0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-frost{background:rgba(251,251,250,0.94)}}
 /* phones: one-row header (Resume left, name right); section links hide, the page scrolls naturally */
 @media (max-width:640px){.a-bar{padding:16px 20px 26px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:128px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}}
 a{color:#16181D}a:hover{color:#2B50E8}
@@ -35,6 +38,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
 .a-pill{transition:background .25s ease,color .25s ease,border-color .25s ease}
 .a-pill:hover{background:#16181D;color:#FFFFFF;border-color:#16181D}
 </style>
+<noscript><style>[data-ref="setIntro"]{display:none!important}</style></noscript>
 </head>
 <body>
 <div style="position: relative; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #16181D; background: #FBFBFA; overflow-x: hidden">
@@ -159,7 +163,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
     </footer>
   </div>
 
-  <div data-ref="setIntro" role="dialog" aria-label="Hello, I'm Jack. Scroll or click to enter." style="display: none; position: fixed; inset: 0; z-index: 60; overflow: hidden; cursor: pointer"></div>
+  <div data-ref="setIntro" role="dialog" aria-label="Hello, I'm Jack. Scroll or click to enter." style="position: fixed; inset: 0; z-index: 60; overflow: hidden; cursor: pointer"><div data-frost aria-hidden="true" class="a-frost"></div></div>
 </div>
 <script>
 (function () {
@@ -180,8 +184,8 @@ a{color:#16181D}a:hover{color:#2B50E8}
     // ---------- first-visit intro: "Hello, I'm Jack" handwritten on paper in 25 languages ----------
     startIntro() {
       const root = this.introEl, nameEl = this.nameEl, navEl = this.navEl;
-      if (!root || !nameEl) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!root) return;
+      if (!nameEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { root.style.display = 'none'; return; }
   
       // four hands for the Latin-script languages, used selectively; other scripts keep their own lettering
       const PAC = { f: "'Pacifico', cursive", w: 0 };                                   // round, confident script
@@ -217,12 +221,10 @@ a{color:#16181D}a:hover{color:#2B50E8}
       ];
       const INK = '#18224A', WET = '#3F5AC2';
   
-      root.style.display = 'block';
-      const canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
+            const canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
       // an even white frost in the home page's own colour: the site moves behind it only as soft, faint shapes
       const FROST = 'blur(30px) saturate(1.05)';
-      root.innerHTML = `
-        <div data-frost aria-hidden="true" style="position:absolute;inset:0;background:rgba(251,251,250,${canBlur ? 0.72 : 0.94});backdrop-filter:${FROST};-webkit-backdrop-filter:${FROST}"></div>
+      root.insertAdjacentHTML('beforeend', `
         <svg data-greet aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
           <defs>
             <linearGradient id="a-gInk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
@@ -246,7 +248,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <div data-clock aria-hidden="true" style="position:absolute;left:0;right:0;top:0;padding:clamp(28px,7vh,72px) 24px 0;text-align:center;color:#16181D">
           <div data-time style="font:200 clamp(48px,6.6vw,88px)/1 Nunito,system-ui,sans-serif;letter-spacing:-0.01em"></div>
           <div data-place style="margin-top:14px;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5F636C"></div>
-        </div>`;
+        </div>`);
   
       const svg = root.querySelector('[data-greet]'), g = svg.querySelector('[data-g]');
       const ink = svg.querySelector('[data-ink]'), wet = svg.querySelector('[data-wet]');
