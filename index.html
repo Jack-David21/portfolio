@@ -24,8 +24,11 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#FBFBFA;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,251,250,0.78) 0%,rgba(251,251,250,0.5) 38%,rgba(251,251,250,0.12) 68%,rgba(251,251,250,0) 100%)}
-.a-head{background:rgba(251,251,250,0.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(22,24,29,0.06)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head{background:rgba(251,251,250,0.94)}}
+/* header: no bar, no line. Once you scroll, a blur fades in that dissolves downward into the page */
+.a-head::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-28px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,250,0.72) 0%,rgba(251,251,250,0.35) 55%,rgba(251,251,250,0) 100%);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}
+.a-head.is-scrolled::before{opacity:1}
+.a-head>*{position:relative}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head::before{background:linear-gradient(180deg,rgba(251,251,250,0.95) 0%,rgba(251,251,250,0.7) 60%,rgba(251,251,250,0) 100%)}}
 section{scroll-margin-top:96px}
 /* the intro frost is painted with the page itself, so the home page never flashes before it */
 .a-frost{position:absolute;inset:0;background:rgba(251,251,250,0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
@@ -593,6 +596,14 @@ a{color:#16181D}a:hover{color:#2B50E8}
       if (reduce) window.addEventListener('scroll', this.onScroll = () => { last = 0; draw(performance.now()); }, { passive: true });
       build();
       if (reduce) draw(1000); else this.raf = requestAnimationFrame(draw);
+  
+      // the header stays fully clear over the hero, and frosts only once content starts passing under it
+      const head = this.navEl && this.navEl.closest('header');
+      if (head) {
+        this.onHeadScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', this.onHeadScroll, { passive: true });
+        this.onHeadScroll();
+      }
     }
   
     componentWillUnmount() {
@@ -602,6 +613,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       window.removeEventListener('pointermove', this.onMove);
       document.removeEventListener('pointerleave', this.onLeave);
       if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+      if (this.onHeadScroll) window.removeEventListener('scroll', this.onHeadScroll);
     }
   
     renderVals() {
