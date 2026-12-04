@@ -6,7 +6,9 @@
 <title>Jackson David Jebakumar R — Portfolio</title>
 <meta name="description" content="Jackson David Jebakumar R — AI/ML engineer and final-year ECE student at SRM University, Chennai. Machine learning, deep learning, time series, and FPGA engineering.">
 <meta name="author" content="Jackson David Jebakumar R">
-<meta name="theme-color" content="#FBFBFA">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBFA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09080F">
+<script>try{var t=localStorage.getItem("jack-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="canonical" href="https://jack-david21.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23FBFBFA'%3EJ%3C/text%3E%3Ccircle cx='48' cy='18' r='4' fill='%232B50E8'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -21,48 +23,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Satisfy&amp;family=Pacifico&amp;family=Playfair+Display:ital@1&amp;family=Nunito:wght@200&amp;family=Kavivanar&amp;family=Kalam&amp;family=Klee+One&amp;family=Nanum+Pen+Script&amp;family=Aref+Ruqaa&amp;family=Long+Cang&amp;family=Gurajada&amp;family=Mynerve&amp;family=Galada&amp;family=Amatic+SC:wght@700&amp;family=Sriracha&amp;family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet">
 <style>
+/* theme: white, purple, blue and black. Follows the system, or the small switch */
+:root{--bg:#FBFBFA;--bg-rgb:251,251,250;--ink:#141221;--ink-rgb:20,18,33;--body:#3A3850;--muted:#4D4A63;--subtle:#625F78;--accent:#5B4BE0;--accent2:#3D63F2;--line:#CFCBE3;--on-ink:#FFFFFF;--glass-rgb:255,255,255;--shade-rgb:40,30,110;--pen:#1E1A4A;--pen-wet:#6A55F0;--sheen:#C6B8FF;--track:rgba(20,18,33,0.14);color-scheme:light}
+:root[data-theme="dark"]{--bg:#09080F;--bg-rgb:9,8,15;--ink:#F1EFFA;--ink-rgb:241,239,250;--body:#C9C5DE;--muted:#B3AECB;--subtle:#9A95B5;--accent:#A99BFF;--accent2:#7F9BFF;--line:#3A3558;--on-ink:#09080F;--glass-rgb:28,24,48;--shade-rgb:0,0,0;--pen:#EFEAFF;--pen-wet:#B6A6FF;--sheen:#FFFFFF;--track:rgba(169,155,255,0.55);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09080F;--bg-rgb:9,8,15;--ink:#F1EFFA;--ink-rgb:241,239,250;--body:#C9C5DE;--muted:#B3AECB;--subtle:#9A95B5;--accent:#A99BFF;--accent2:#7F9BFF;--line:#3A3558;--on-ink:#09080F;--glass-rgb:28,24,48;--shade-rgb:0,0,0;--pen:#EFEAFF;--pen-wet:#B6A6FF;--sheen:#FFFFFF;--track:rgba(169,155,255,0.55);color-scheme:dark}}
+body,.a-card,.a-pill,.a-btn{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+/* the theme switch: small, quiet, Apple-like */
+.a-switch{position:relative;width:38px;height:22px;border-radius:999px;border:0;padding:0;margin-left:2px;cursor:pointer;background:var(--track);transition:background .45s cubic-bezier(.2,.8,.2,1);flex:none}
+.a-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.a-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s ease}
+.a-switch[aria-checked="true"] .a-knob{transform:translateX(16px);box-shadow:inset -5px -3px 0 0 #C9BEFF,0 1px 3px rgba(0,0,0,0.35)}
 html{scroll-behavior:smooth}
-body{margin:0;background:#FBFBFA;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .a-hero{position:relative}
-.a-viz{position:absolute;right:40px;top:170px;width:min(32vw,440px);pointer-events:none}
-.a-stage{perspective:1400px;padding:6% 0 2%}
-.a-plate{position:relative;aspect-ratio:1;border-radius:32px;transform:rotateX(54deg) rotateZ(-24deg);transform-style:preserve-3d;
-  background:linear-gradient(145deg,rgba(255,255,255,0.72),rgba(255,255,255,0.28));border:1px solid rgba(255,255,255,0.85);
-  box-shadow:0 60px 90px -50px rgba(40,50,120,0.45),inset 0 1px 0 rgba(255,255,255,0.9);will-change:transform}
-.a-plate canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:32px}
-.a-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:-4%;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#4A4E57;letter-spacing:.02em}
-.a-legend span{display:inline-flex;align-items:center;gap:6px}
-.a-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.a-legend .a-read{flex-basis:100%;justify-content:center;color:#5F636C;font-variant-numeric:tabular-nums}
-.a-legend b{font-weight:600;color:#16181D}
-@media (max-width:1180px){.a-viz{position:relative;right:auto;top:auto;width:min(74vw,420px);margin:8px auto 0}}
-.a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,251,250,0.78) 0%,rgba(251,251,250,0.5) 38%,rgba(251,251,250,0.12) 68%,rgba(251,251,250,0) 100%)}
+.a-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bg-rgb),0.9) 0%,rgba(var(--bg-rgb),0.72) 36%,rgba(var(--bg-rgb),0.22) 62%,rgba(var(--bg-rgb),0) 82%)}
 /* header: no bar, no line. Once you scroll, a blur fades in that dissolves downward into the page */
-.a-head::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-28px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,250,0.72) 0%,rgba(251,251,250,0.35) 55%,rgba(251,251,250,0) 100%);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}
+.a-head::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-28px;pointer-events:none;background:linear-gradient(180deg,rgba(var(--bg-rgb),0.72) 0%,rgba(var(--bg-rgb),0.35) 55%,rgba(var(--bg-rgb),0) 100%);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}
 .a-head.is-scrolled::before{opacity:1}
 .a-head>*{position:relative}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head::before{background:linear-gradient(180deg,rgba(251,251,250,0.95) 0%,rgba(251,251,250,0.7) 60%,rgba(251,251,250,0) 100%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-head::before{background:linear-gradient(180deg,rgba(var(--bg-rgb),0.95) 0%,rgba(var(--bg-rgb),0.7) 60%,rgba(var(--bg-rgb),0) 100%)}}
 section{scroll-margin-top:96px}
 /* the intro frost is painted with the page itself, so the home page never flashes before it */
-.a-frost{position:absolute;inset:0;background:rgba(251,251,250,0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-frost{background:rgba(251,251,250,0.94)}}
+.a-frost{position:absolute;inset:0;background:rgba(var(--bg-rgb),0.72);-webkit-backdrop-filter:blur(30px) saturate(1.05);backdrop-filter:blur(30px) saturate(1.05)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-frost{background:rgba(var(--bg-rgb),0.94)}}
 /* phones: one-row header (Resume left, name right); section links hide, the page scrolls naturally */
-@media (max-width:640px){.a-bar{padding:12px 20px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:112px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}.a-veil{background:rgba(251,251,250,0.55)}}
-a{color:#16181D}a:hover{color:#2B50E8}
-.a-nav a{text-decoration:none;color:#4A4E57}
-.a-nav a:hover{color:#16181D}
-.a-card{background:rgba(255,255,255,0.58);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,0.8);box-shadow:inset 0 1px 0 rgba(255,255,255,0.7),0 18px 50px -32px rgba(30,40,90,0.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1),background .5s ease}
-.a-card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.72);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 30px 70px -36px rgba(30,40,90,0.45)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-card{background:rgba(255,255,255,0.9)}}
+@media (max-width:640px){.a-bar{padding:12px 20px !important;flex-wrap:nowrap !important;gap:12px !important}.a-link{display:none !important}.a-pill{min-height:36px !important;padding:0 14px !important;font-size:13px}.a-name{font-size:18px !important}.a-hero{padding-top:112px !important;padding-left:20px !important;padding-right:20px !important}section{scroll-margin-top:72px}.a-veil{background:linear-gradient(180deg,rgba(var(--bg-rgb),0.78) 0%,rgba(var(--bg-rgb),0.7) 55%,rgba(var(--bg-rgb),0.25) 100%)}}
+a{color:var(--ink)}a:hover{color:var(--accent)}
+.a-nav a{text-decoration:none;color:var(--muted)}
+.a-nav a:hover{color:var(--ink)}
+.a-card{background:rgba(var(--glass-rgb),0.58);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(var(--glass-rgb),0.8);box-shadow:inset 0 1px 0 rgba(var(--glass-rgb),0.7),0 18px 50px -32px rgba(var(--shade-rgb),0.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1),background .5s ease}
+.a-card:hover{transform:translateY(-6px);background:rgba(var(--glass-rgb),0.72);box-shadow:inset 0 1px 0 rgba(var(--glass-rgb),0.8),0 30px 70px -36px rgba(var(--shade-rgb),0.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.a-card{background:rgba(var(--glass-rgb),0.9)}}
 .a-btn{transition:background .25s ease,color .25s ease}
-.a-btn:hover{background:#2B50E8;color:#FFFFFF}
+.a-btn:hover{background:var(--accent);color:var(--on-ink)}
 .a-pill{transition:background .25s ease,color .25s ease,border-color .25s ease}
-.a-pill:hover{background:#16181D;color:#FFFFFF;border-color:#16181D}
+.a-pill:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 </style>
 <noscript><style>[data-ref="setIntro"]{display:none!important}</style></noscript>
 </head>
 <body>
-<div style="position: relative; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #16181D; background: #FBFBFA; overflow-x: hidden">
+<div style="position: relative; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-x: hidden">
   <canvas data-ref="setCanvas" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0"></canvas>
   <div class="a-veil" aria-hidden="true"></div>
 
@@ -74,45 +74,39 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <a class="a-link" href="#about-a">About</a>
         <a class="a-link" href="#skills-a">Skills</a>
         <a class="a-link" href="#contact-a">Contact</a>
-        <a class="a-pill" href="https://drive.google.com/file/d/15iB8dUoLx9bAM8XUbMbN9II8jyJ9hMdq/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D">Resume</a>
+        <a class="a-pill" href="https://drive.google.com/file/d/15iB8dUoLx9bAM8XUbMbN9II8jyJ9hMdq/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink)">Resume</a>
+        <button class="a-switch" type="button" role="switch" aria-checked="false" aria-label="Dark appearance" data-theme-switch><span class="a-knob"></span></button>
       </nav>
-      <a data-ref="setName" href="#top" class="a-name" style="font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 26px); color: #16181D; text-decoration: none; white-space: nowrap"><span data-jack>Jack</span><span data-rest>son David Jebakumar R</span></a>
+      <a data-ref="setName" href="#top" class="a-name" style="font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 26px); color: var(--ink); text-decoration: none; white-space: nowrap"><span data-jack>Jack</span><span data-rest>son David Jebakumar R</span></a>
       </div>
     </header>
 
     <section id="top" class="a-hero" style="max-width: 1200px; margin: 0 auto; padding: 200px 32px 160px; display: flex; flex-direction: column; gap: 32px">
-      <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #4A4E57">· Engineer ·</p>
-      <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 12ch">Imagined with wonder, <span style="font-style: italic; color: #2B50E8">built with logic.</span></h1>
-      <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #4A4E57">I build ML models and neural networks, learn FPGA engineering, and get into side quests like computer graphics and animation.</p>
+      <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">· Engineer ·</p>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 12ch">Imagined with wonder, <span style="font-style: italic; color: var(--accent)">built with logic.</span></h1>
+      <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--muted)">I build ML models and neural networks, learn FPGA engineering, and get into side quests like computer graphics and animation.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
-        <a class="a-btn" href="#work-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #16181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500">View selected work</a>
-        <a href="#contact-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid #C9CBD1; color: #16181D; text-decoration: none; font-size: 15px; font-weight: 500">Get in touch</a>
-      </div>
-      <div class="a-viz" aria-hidden="true">
-        <div class="a-stage"><div class="a-plate"><canvas data-ref="setViz"></canvas></div></div>
-        <div class="a-legend">
-          <span><i style="background:#2B50E8"></i>SGD</span><span><i style="background:#7C5CFF"></i>Momentum</span><span><i style="background:#FF5CA0"></i>Adam</span>
-          <span class="a-read">loss <b data-loss>0.0000</b> · step <b data-step>0</b></span>
-        </div>
+        <a class="a-btn" href="#work-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--on-ink); text-decoration: none; font-size: 15px; font-weight: 500">View selected work</a>
+        <a href="#contact-a" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500">Get in touch</a>
       </div>
     </section>
 
-    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px; border-top: 1px solid rgba(22,24,29,0.07)">
+    <section id="about-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px">
       <div style="display: flex; flex-direction: column; gap: 20px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">An engineer who likes both the math and the metal.</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: 28px">
-        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3A3E47">I'm a final-year Electronics &amp; Communication Engineering student at SRM University, Chennai. My main focus is AI, especially time-series modelling, and I work across other areas of machine learning too. I enjoy hackathons, and won one at RIT, Chennai.</p>
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; color: var(--body)">I'm a final-year Electronics &amp; Communication Engineering student at SRM University, Chennai. My main focus is AI, especially time-series modelling, and I work across other areas of machine learning too. I enjoy hackathons, and won one at RIT, Chennai.</p>
         <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
-          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F636C">Studying</dt><dd style="margin: 6px 0 0; font-size: 16px">ECE · Final year, SRM</dd></div>
-          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F636C">Focus</dt><dd style="margin: 6px 0 0; font-size: 16px">AI, time series</dd></div>
-          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F636C">Exploring</dt><dd style="margin: 6px 0 0; font-size: 16px">FPGA engineering</dd></div>
-          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F636C">Highlight</dt><dd style="margin: 6px 0 0; font-size: 16px">Hackathon winner, RIT Chennai</dd></div>
+          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle)">Studying</dt><dd style="margin: 6px 0 0; font-size: 16px">ECE · Final year, SRM</dd></div>
+          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle)">Focus</dt><dd style="margin: 6px 0 0; font-size: 16px">AI, time series</dd></div>
+          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle)">Exploring</dt><dd style="margin: 6px 0 0; font-size: 16px">FPGA engineering</dd></div>
+          <div><dt style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle)">Highlight</dt><dd style="margin: 6px 0 0; font-size: 16px">Hackathon winner, RIT Chennai</dd></div>
         </dl>
       </div>
     </section>
 
-    <section id="work-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
+    <section id="work-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end">
         <div style="display: flex; flex-direction: column; gap: 16px">
           <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Projects</h2>
@@ -120,62 +114,62 @@ a{color:#16181D}a:hover{color:#2B50E8}
         <a href="https://github.com/Jack-David21" target="_blank" rel="noopener" style="font-size: 15px">All projects on GitHub →</a>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-        <a class="a-card" href="https://github.com/Jack-David21/orchu" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
-          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Machine Learning</span>
+        <a class="a-card" href="https://github.com/Jack-David21/orchu" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: var(--ink)">
+          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Machine Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Orchestrix</span>
-          <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">A multi-agent research intelligence platform. It discovers papers, analyses trends, generates citations, summarises literature and exports structured research artifacts.</span>
-          <span style="margin-top: auto; font-size: 13px; color: #5F636C">Python · FastAPI · PostgreSQL · Ollama</span>
+          <span style="font-size: 16px; line-height: 1.6; color: var(--muted)">A multi-agent research intelligence platform. It discovers papers, analyses trends, generates citations, summarises literature and exports structured research artifacts.</span>
+          <span style="margin-top: auto; font-size: 13px; color: var(--subtle)">Python · FastAPI · PostgreSQL · Ollama</span>
         </a>
-        <a class="a-card" href="https://github.com/Jack-David21/C-Neural-Network" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
-          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Deep Learning</span>
+        <a class="a-card" href="https://github.com/Jack-David21/C-Neural-Network" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: var(--ink)">
+          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Deep Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">C Neural Network</span>
-          <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">A neural network designed for images, built in NumPy with im2col to turn convolutions into fast matrix multiplications.</span>
-          <span style="margin-top: auto; font-size: 13px; color: #5F636C">Python · NumPy · im2col</span>
+          <span style="font-size: 16px; line-height: 1.6; color: var(--muted)">A neural network designed for images, built in NumPy with im2col to turn convolutions into fast matrix multiplications.</span>
+          <span style="margin-top: auto; font-size: 13px; color: var(--subtle)">Python · NumPy · im2col</span>
         </a>
-        <a class="a-card" href="https://github.com/Jack-David21/turbofan-service-centre" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
-          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Machine Learning</span>
+        <a class="a-card" href="https://github.com/Jack-David21/turbofan-service-centre" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 280px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: var(--ink)">
+          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Machine Learning</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Turbofan Service Centre</span>
-          <span style="font-size: 16px; line-height: 1.6; color: #4A4E57">An API for predictive maintenance of NASA's turbofan engines.</span>
-          <span style="margin-top: auto; font-size: 13px; color: #5F636C">Python · FastAPI · scikit-learn</span>
+          <span style="font-size: 16px; line-height: 1.6; color: var(--muted)">An API for predictive maintenance of NASA's turbofan engines.</span>
+          <span style="margin-top: auto; font-size: 13px; color: var(--subtle)">Python · FastAPI · scikit-learn</span>
         </a>
       </div>
     </section>
 
-    <section id="skills-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
+    <section id="skills-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Three layers, one stack.</h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
-        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid #16181D">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--ink)">
           <h3 style="margin: 0; font-size: 18px; font-weight: 600">Machine learning</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3E47">Python · NumPy · Pandas · scikit-learn · TensorFlow · Keras · Neural networks</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: var(--body)">Python · NumPy · Pandas · scikit-learn · TensorFlow · Keras · Neural networks</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid #16181D">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--ink)">
           <h3 style="margin: 0; font-size: 18px; font-weight: 600">Engineering &amp; tools</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3E47">PostgreSQL · Docker · Git · MATLAB · Claude Code</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: var(--body)">PostgreSQL · Docker · Git · MATLAB · Claude Code</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid #16181D">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--ink)">
           <h3 style="margin: 0; font-size: 18px; font-weight: 600">Graphics</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3E47">Blender · Unreal Engine</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: var(--body)">Blender · Unreal Engine</p>
         </div>
       </div>
     </section>
 
-    <section id="certs-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px; border-top: 1px solid rgba(22,24,29,0.07)">
+    <section id="certs-a" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
       <div style="display: flex; flex-direction: column; gap: 16px">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Learning, verified.</h2>
       </div>
-      <a class="a-card" href="https://coursera.org/verify/specialization/6A1JL5BNOQ7N" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 32px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: #16181D">
+      <a class="a-card" href="https://coursera.org/verify/specialization/6A1JL5BNOQ7N" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 32px; box-sizing: border-box; border-radius: 22px; text-decoration: none; color: var(--ink)">
         <span style="display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2B50E8">Stanford Online · Coursera</span>
+          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Stanford Online · Coursera</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Machine Learning Specialization</span>
         </span>
-        <span style="font-size: 15px; color: #4A4E57">Verify credential →</span>
+        <span style="font-size: 15px; color: var(--muted)">Verify credential →</span>
       </a>
     </section>
 
-    <section id="contact-a" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px; display: flex; flex-direction: column; gap: 32px; border-top: 1px solid rgba(22,24,29,0.07)">
-      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; max-width: 14ch">Let's build something <span style="font-style: italic; color: #2B50E8">intelligent.</span></h2>
+    <section id="contact-a" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px; display: flex; flex-direction: column; gap: 32px">
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; max-width: 14ch">Let's build something <span style="font-style: italic; color: var(--accent)">intelligent.</span></h2>
       <a href="mailto:jackiedav2108@gmail.com" style="font-size: 22px">jackiedav2108@gmail.com</a>
       <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
         <a href="https://github.com/Jack-David21" target="_blank" rel="noopener">GitHub</a>
@@ -186,7 +180,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
       </div>
     </section>
 
-    <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #5F636C; border-top: 1px solid rgba(22,24,29,0.07)">
+    <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--subtle)">
       <span>© 2026 Jackson David Jebakumar R</span>
       <span>Designed &amp; built by me</span>
     </footer>
@@ -248,7 +242,8 @@ a{color:#16181D}a:hover{color:#2B50E8}
         { n: 'Swedish', t: 'Hej, jag heter Jack', ...SAT },
         { n: 'Indonesian', t: 'Halo, saya Jack', ...PAC }
       ];
-      const INK = '#18224A', WET = '#3F5AC2';
+      const css = getComputedStyle(document.documentElement);
+      const INK = css.getPropertyValue('--pen').trim() || '#1E1A4A', WET = css.getPropertyValue('--pen-wet').trim() || '#6A55F0';
   
           const canBlur = window.CSS && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
       // an even white frost in the home page's own colour: the site moves behind it only as soft, faint shapes
@@ -274,9 +269,9 @@ a{color:#16181D}a:hover{color:#2B50E8}
             <text data-wet text-anchor="middle" dominant-baseline="central" fill="${WET}" stroke="${WET}" stroke-linejoin="round" stroke-linecap="round" mask="url(#a-mWet)" opacity="0"></text>
           </g>
         </svg>
-        <div data-clock aria-hidden="true" style="position:absolute;left:0;right:0;top:0;padding:clamp(28px,7vh,72px) 24px 0;text-align:center;color:#16181D">
+        <div data-clock aria-hidden="true" style="position:absolute;left:0;right:0;top:0;padding:clamp(28px,7vh,72px) 24px 0;text-align:center;color:var(--ink)">
           <div data-time style="font:200 clamp(48px,6.6vw,88px)/1 Nunito,system-ui,sans-serif;letter-spacing:-0.01em"></div>
-          <div data-place style="margin-top:14px;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5F636C"></div>
+          <div data-place style="margin-top:14px;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--subtle)"></div>
         </div>`);
   
       const svg = root.querySelector('[data-greet]'), g = svg.querySelector('[data-g]');
@@ -459,7 +454,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
             Object.assign(fl.style, { position: 'fixed', left: d.r.left + 'px', top: d.r.top + 'px', width: d.r.width + 'px', height: d.r.height + 'px', zIndex: '81', pointerEvents: 'none', transformOrigin: '50% 50%' });
             const serif = document.createElement('span');
             serif.textContent = d.ch;
-            Object.assign(serif.style, { position: 'absolute', left: '0', top: '0', font: `400 ${nfs}px/${d.r.height}px 'Instrument Serif', serif`, color: '#16181D', whiteSpace: 'pre' });
+            Object.assign(serif.style, { position: 'absolute', left: '0', top: '0', font: `400 ${nfs}px/${d.r.height}px 'Instrument Serif', serif`, color: 'var(--ink)', whiteSpace: 'pre' });
             fl.appendChild(serif);
             const opt = { duration: DUR, delay, fill: 'both' };
             if (isJack) {
@@ -486,7 +481,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
           this.flyEls.forEach((el) => el.remove()); this.flyEls = [];
           const prev = { bi: nameEl.style.backgroundImage, bs: nameEl.style.backgroundSize, col: nameEl.style.color };
           Object.assign(nameEl.style, {
-            backgroundImage: 'linear-gradient(100deg, #16181D 0%, #16181D 42%, #2B50E8 48%, #A9BBFF 51%, #2B50E8 54%, #16181D 60%, #16181D 100%)',
+            backgroundImage: 'linear-gradient(100deg, var(--ink) 0%, var(--ink) 42%, var(--accent) 48%, var(--sheen) 51%, var(--accent) 54%, var(--ink) 60%, var(--ink) 100%)',
             backgroundSize: '300% 100%', webkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'
           });
           nameEl.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1200, easing: 'cubic-bezier(.4,0,.2,1)' })
@@ -494,7 +489,7 @@ a{color:#16181D}a:hover{color:#2B50E8}
           const nr = nameEl.getBoundingClientRect();
           const line = document.createElement('div');
           line.setAttribute('aria-hidden', 'true');
-          Object.assign(line.style, { position: 'fixed', left: nr.left + 'px', top: (nr.bottom + 2) + 'px', width: nr.width + 'px', height: '1px', background: '#2B50E8', transformOrigin: '0 50%', zIndex: '81', pointerEvents: 'none' });
+          Object.assign(line.style, { position: 'fixed', left: nr.left + 'px', top: (nr.bottom + 2) + 'px', width: nr.width + 'px', height: '1px', background: 'var(--accent)', transformOrigin: '0 50%', zIndex: '81', pointerEvents: 'none' });
           document.body.appendChild(line); this.flyEls.push(line);
           line.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: 0.45 }, { transform: 'scaleX(1)', opacity: 0 }],
                        { duration: 1400, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' }).onfinish = () => line.remove();
@@ -543,251 +538,534 @@ a{color:#16181D}a:hover{color:#2B50E8}
       this.introRaf = requestAnimationFrame(frame);
     }
   
-    // ---------- hero visual: three optimisers descending a loss landscape ----------
-    setViz = (el) => { this.vizCanvas = el; };
-  
-    startViz() {
-      const cv = this.vizCanvas; if (!cv) return;
-      const wrap = cv.closest('.a-viz'), plate = cv.closest('.a-plate');
-      const ctx = cv.getContext('2d');
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const lossEl = wrap.querySelector('[data-loss]'), stepEl = wrap.querySelector('[data-step]');
-  
-      // the loss surface: a deep global minimum, a shallower local one, and a gentle bowl
-      const f = (x, y) => 1.15
-        - 1.0 * Math.exp(-((x - 0.38) ** 2 / 0.09 + (y - 0.32) ** 2 / 0.06))
-        - 0.55 * Math.exp(-((x + 0.46) ** 2 / 0.05 + (y + 0.36) ** 2 / 0.07))
-        + 0.22 * (x * x + y * y) + 0.06 * Math.sin(3.2 * x) * Math.cos(2.6 * y);
-      const grad = (x, y) => { const h = 1e-3; return [(f(x + h, y) - f(x - h, y)) / (2 * h), (f(x, y + h) - f(x, y - h)) / (2 * h)]; };
-  
-      const OPT = [
-        { name: 'SGD', col: [43, 80, 232] },
-        { name: 'Momentum', col: [124, 92, 255] },
-        { name: 'Adam', col: [255, 92, 160] }
-      ];
-      let S = 0, dpr = 1, contours = null, start = [0.85, -0.8], runs = 0;
-  
-      const toPx = (x, y) => [(x + 1) / 2 * S, (1 - (y + 1) / 2) * S];
-  
-      // contour map, drawn once into an offscreen canvas (marching squares)
-      const drawContours = () => {
-        contours = document.createElement('canvas');
-        contours.width = S * dpr; contours.height = S * dpr;
-        const c = contours.getContext('2d'); c.scale(dpr, dpr);
-        const N = 90, vals = [];
-        let lo = Infinity, hi = -Infinity;
-        for (let j = 0; j <= N; j++) { vals[j] = []; for (let i = 0; i <= N; i++) { const v = f(-1 + 2 * i / N, -1 + 2 * j / N); vals[j][i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v); } }
-        const L = 18, cell = S / N;
-        for (let k = 1; k < L; k++) {
-          const iso = lo + (hi - lo) * (k / L) ** 1.35, t = k / L;
-          // colour runs teal (low) -> blue -> violet -> pink (high)
-          const stops = [[40, 190, 210], [43, 80, 232], [124, 92, 255], [255, 111, 181]];
-          const u = t * (stops.length - 1), a = Math.floor(u), b = Math.min(stops.length - 1, a + 1), w = u - a;
-          const col = stops[a].map((v, n) => Math.round(v + (stops[b][n] - v) * w));
-          c.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.72 - t * 0.3})`;
-          c.lineWidth = k % 3 === 0 ? 1.1 : 0.6;
-          c.beginPath();
-          for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-            const v0 = vals[j][i], v1 = vals[j][i + 1], v2 = vals[j + 1][i + 1], v3 = vals[j + 1][i];
-            const code = (v0 > iso) | ((v1 > iso) << 1) | ((v2 > iso) << 2) | ((v3 > iso) << 3);
-            if (code === 0 || code === 15) continue;
-            const x = i * cell, yTop = S - j * cell, yBot = S - (j + 1) * cell;
-            const lerp = (p, q) => (iso - p) / (q - p);
-            const e = [
-              [x + cell * lerp(v0, v1), yTop],            // bottom edge in grid space (j)
-              [x + cell, yTop + (yBot - yTop) * lerp(v1, v2)],
-              [x + cell * lerp(v3, v2), yBot],
-              [x, yTop + (yBot - yTop) * lerp(v0, v3)]
-            ];
-            const seg = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 2], [0, 1]], 6: [[0, 2]], 7: [[3, 2]],
-                          8: [[2, 3]], 9: [[0, 2]], 10: [[0, 3], [1, 2]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[0, 3]] }[code];
-            seg.forEach(([p, q]) => { c.moveTo(e[p][0], e[p][1]); c.lineTo(e[q][0], e[q][1]); });
-          }
-          c.stroke();
-        }
-        // the true minimum, marked with a fine ring
-        const [mx, my] = toPx(0.38, 0.32);
-        c.strokeStyle = 'rgba(22,24,29,0.35)'; c.lineWidth = 1;
-        c.beginPath(); c.arc(mx, my, 6, 0, Math.PI * 2); c.stroke();
-      };
-  
-      const size = () => {
-        const w = plate.clientWidth; if (!w) return;
-        S = w; dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cv.width = S * dpr; cv.height = S * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drawContours();
-      };
-  
-      // a fresh run: all three optimisers start together from a high point
-      let state;
-      const reset = () => {
-        runs++;
-        const cands = [[0.86, -0.84], [-0.88, 0.82], [0.1, -0.92], [-0.9, -0.05], [0.9, 0.86], [-0.2, 0.92]];
-        start = cands[runs % cands.length];
-        state = { step: 0, phase: 'run', t: 0, fade: 1, ps: OPT.map(() => ({ x: start[0], y: start[1], vx: 0, vy: 0, m: [0, 0], v: [0, 0], trail: [[start[0], start[1]]], done: false })) };
-      };
-      const stepAll = () => {
-        state.step++;
-        state.ps.forEach((p, k) => {
-          if (p.done) return;
-          const [gx, gy] = grad(p.x, p.y);
-          if (k === 0) {                                  // plain SGD: small, steady steps
-            p.x -= 0.03 * gx; p.y -= 0.03 * gy;
-          } else if (k === 1) {                           // momentum: builds speed, can overshoot
-            p.vx = 0.88 * p.vx - 0.012 * gx; p.vy = 0.88 * p.vy - 0.012 * gy;
-            p.x += p.vx; p.y += p.vy;
-          } else {                                        // Adam: adaptive step per direction
-            const b1 = 0.9, b2 = 0.999, lr = 0.035, t = state.step;
-            p.m = [b1 * p.m[0] + (1 - b1) * gx, b1 * p.m[1] + (1 - b1) * gy];
-            p.v = [b2 * p.v[0] + (1 - b2) * gx * gx, b2 * p.v[1] + (1 - b2) * gy * gy];
-            const mh = p.m.map((m) => m / (1 - b1 ** t)), vh = p.v.map((v) => v / (1 - b2 ** t));
-            p.x -= lr * mh[0] / (Math.sqrt(vh[0]) + 1e-8); p.y -= lr * mh[1] / (Math.sqrt(vh[1]) + 1e-8);
-          }
-          p.x = Math.max(-1, Math.min(1, p.x)); p.y = Math.max(-1, Math.min(1, p.y));
-          const last = p.trail[p.trail.length - 1];
-          if (Math.hypot(p.x - last[0], p.y - last[1]) > 0.004) p.trail.push([p.x, p.y]);
-          if (Math.hypot(gx, gy) < 0.01 && Math.hypot(p.vx, p.vy) < 0.002 && state.step > 30) p.done = true;
-        });
-        if (state.ps.every((p) => p.done) || state.step > 420) { state.phase = 'hold'; state.t = 0; }
-      };
-  
-      const render = () => {
-        ctx.clearRect(0, 0, S, S);
-        if (contours) ctx.drawImage(contours, 0, 0, S, S);
-        state.ps.forEach((p, k) => {
-          const [r, g, b] = OPT[k].col;
-          // trail
-          ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          ctx.strokeStyle = `rgba(${r},${g},${b},${0.7 * state.fade})`;
-          ctx.beginPath();
-          p.trail.forEach(([x, y], n) => { const [px, py] = toPx(x, y); n ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-          ctx.stroke();
-          // glowing head
-          const [hx, hy] = toPx(p.x, p.y);
-          const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, 16);
-          glow.addColorStop(0, `rgba(${r},${g},${b},${0.45 * state.fade})`); glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
-          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(hx, hy, 16, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(255,255,255,${state.fade})`; ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(${r},${g},${b},${state.fade})`; ctx.beginPath(); ctx.arc(hx, hy, 2.8, 0, Math.PI * 2); ctx.fill();
-        });
-        lossEl.textContent = Math.max(0, f(state.ps[2].x, state.ps[2].y)).toFixed(4);   // Adam's current loss
-        stepEl.textContent = String(state.step);
-      };
-  
-      // gentle 3D tilt that follows the pointer and the scroll
-      const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-      this.onVizMove = (e) => { tilt.tx = (e.clientX / window.innerWidth - 0.5); tilt.ty = (e.clientY / window.innerHeight - 0.5); };
-      window.addEventListener('pointermove', this.onVizMove);
-  
-      let visible = true, last = 0, acc = 0;
-      const io = 'IntersectionObserver' in window ? new IntersectionObserver((en) => { visible = en[0].isIntersecting; }) : null;
-      if (io) io.observe(wrap);
-      this.vizIO = io;
-  
-      const loop = (t) => {
-        this.vizRaf = requestAnimationFrame(loop);
-        const dt = Math.min(64, t - (last || t)); last = t;
-        const hero = wrap.parentElement.getBoundingClientRect();
-        const out = Math.min(1, Math.max(0, -hero.top / (hero.height * 0.7)));
-        tilt.x += (tilt.tx - tilt.x) * 0.06; tilt.y += (tilt.ty - tilt.y) * 0.06;
-        plate.style.transform = `rotateX(${54 - tilt.y * 8 + out * 10}deg) rotateZ(${-24 + tilt.x * 10 + out * 18}deg)`;
-        wrap.style.opacity = String(1 - out);
-        if (!visible || !S) return;
-        if (state.phase === 'run') { acc += dt; while (acc > 28) { stepAll(); acc -= 28; if (state.phase !== 'run') break; } }
-        else if (state.phase === 'hold') { state.t += dt; if (state.t > 1800) { state.phase = 'fade'; state.t = 0; } }
-        else if (state.phase === 'fade') { state.t += dt; state.fade = Math.max(0, 1 - state.t / 700); if (state.fade <= 0) reset(); }
-        render();
-      };
-  
-      this.onVizResize = () => { size(); if (state) render(); };
-      window.addEventListener('resize', this.onVizResize);
-      size(); reset();
-      if (reduce) { while (state.phase === 'run') stepAll(); render(); return; }
-      this.vizRaf = requestAnimationFrame(loop);
+    // ---------- theme: follows the system, or the small switch (remembered) ----------
+    initTheme() {
+      const root = document.documentElement, KEY = 'jack-theme';
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      let saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
+      if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      const effective = () => root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
+      const sw = document.querySelector('[data-theme-switch]');
+      const sync = () => { this.dark = effective() === 'dark'; if (sw) sw.setAttribute('aria-checked', String(this.dark)); };
+      sync();
+      if (sw) {
+        this.themeSw = sw;
+        this.onThemeClick = () => {
+          const next = this.dark ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
+          sync();
+        };
+        sw.addEventListener('click', this.onThemeClick);
+      }
+      if (mq) {
+        this.themeMQ = mq;
+        this.onSystemTheme = () => { let s = null; try { s = localStorage.getItem(KEY); } catch (e) { /* ignore */ } if (!s) sync(); };
+        if (mq.addEventListener) mq.addEventListener('change', this.onSystemTheme); else mq.addListener(this.onSystemTheme);
+      }
     }
   
-    stopViz() {
-      cancelAnimationFrame(this.vizRaf);
-      if (this.vizIO) this.vizIO.disconnect();
-      window.removeEventListener('pointermove', this.onVizMove);
-      window.removeEventListener('resize', this.onVizResize);
-    }
-  
-    componentDidMount() {
-      this.startIntro();
-      this.startViz();
+    // ---------- background story: the Fall, told as a shadow-play that follows the scroll ----------
+    // Scrolling down moves the story forward, scrolling up plays it backwards, and when the page rests
+    // the current moment keeps living: wind, breathing, the serpent's tongue, eating, light.
+    startStory() {
       const c = this.cv; if (!c) return;
       const ctx = c.getContext('2d');
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TAU = Math.PI * 2;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const ease = (v) => v * v * (3 - 2 * v);
+      const seg = (s, a, b) => ease(clamp((s - a) / (b - a)));
+      const mix = (a, b, t) => a + (b - a) * t;
+      const mixC = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+      const mix2 = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)];
+      const rgba = (q, a = 1) => `rgba(${q[0] | 0},${q[1] | 0},${q[2] | 0},${a})`;
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   
-      // A soft, slowly drifting colour field, like a modern OS wallpaper.
-      // It is drawn at 1/5 resolution and stretched by the browser, which is what makes the colours melt into each other.
-      const RES = 0.2;
-      let W = 0, H = 0, cw = 0, ch = 0;
-      // each light: two colours (top of page -> bottom of page), a home position, an orbit, and how it moves with scroll
-      const LIGHTS = [
-        { a: [43, 80, 232],  b: [40, 190, 210], x: 0.80, y: 0.16, r: 0.46, ox: 0.06, oy: 0.05, sp: 0.050, ph: 0.0, sx: -0.10, sy: 0.30 },
-        { a: [124, 92, 255], b: [255, 111, 181], x: 0.62, y: 0.55, r: 0.40, ox: 0.08, oy: 0.06, sp: 0.037, ph: 1.7, sx: 0.12, sy: -0.20 },
-        { a: [255, 111, 181], b: [255, 159, 90], x: 0.95, y: 0.86, r: 0.38, ox: 0.05, oy: 0.07, sp: 0.043, ph: 3.1, sx: -0.18, sy: -0.25 },
-        { a: [51, 199, 214], b: [124, 92, 255],  x: 0.30, y: 1.05, r: 0.42, ox: 0.07, oy: 0.04, sp: 0.031, ph: 4.4, sx: 0.20, sy: -0.35 },
-        { a: [255, 179, 102], b: [43, 80, 232],  x: 0.50, y: -0.10, r: 0.34, ox: 0.09, oy: 0.03, sp: 0.027, ph: 5.6, sx: 0.05, sy: 0.25 }
-      ];
-      const mouse = { x: 0.7, y: 0.4, tx: 0.7, ty: 0.4, on: 0 };
-      const mix = (u, v, k) => [0, 1, 2].map((i) => Math.round(u[i] + (v[i] - u[i]) * k));
+      // white, purple, blue and black
+      const PAL = {
+        light: { top: [255, 255, 255], mid: [238, 233, 255], low: [212, 222, 255], far: [208, 202, 242], hill: [168, 158, 228],
+                 sil: [24, 20, 54], fore: [34, 28, 74], glow: [140, 110, 255], fruit: [118, 86, 255], god: [255, 255, 255], star: 0, orb: [255, 255, 255] },
+        dark:  { top: [3, 3, 9], mid: [18, 12, 44], low: [30, 40, 104], far: [36, 30, 78], hill: [20, 16, 48],
+                 sil: [0, 0, 0], fore: [4, 3, 12], glow: [170, 155, 255], fruit: [205, 188, 255], god: [236, 230, 255], star: 1, orb: [226, 220, 255] }
+      };
   
-      const build = () => {
+      // ---- the world, built once (seeded, so it is the same garden on every visit)
+      const TREE_X = 1500;
+      const tree = { segs: [], tips: [], leaves: [], fruits: [] };
+      const grow = (x, y, a, len, w, depth) => {
+        const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+        tree.segs.push([x, y, x2, y2, w]);
+        if (depth === 0 || len < 16) { tree.tips.push([x2, y2]); return; }
+        const n = depth > 4 ? 2 : (rnd() < 0.55 ? 2 : 3);
+        for (let i = 0; i < n; i++) {
+          const na = a + (i - (n - 1) / 2) * (0.48 + rnd() * 0.3) + (rnd() - 0.5) * 0.22;
+          grow(x2, y2, na, len * (0.7 + rnd() * 0.1), w * 0.64, depth - 1);
+        }
+      };
+      grow(0, 0, -Math.PI / 2, 150, 30, 6);
+      // the low branch that holds the fruit within Eve's reach
+      tree.segs.push([-3, -128, -58, -170, 11], [-58, -170, -100, -206, 6.5]);
+      tree.tips.push([-100, -206]);
+      tree.tips.forEach(([tx, ty]) => {
+        for (let i = 0; i < 9; i++) tree.leaves.push({ x: tx + (rnd() - 0.5) * 64, y: ty + (rnd() - 0.5) * 46, r: rnd() * Math.PI, s: 8 + rnd() * 8 });
+      });
+      const FRUIT = [-100, -190];                                                    // the one Eve takes
+      tree.tips.filter(([, ty]) => ty < -250).forEach((t, i) => { if (i % 4 === 1) tree.fruits.push([t[0] + (rnd() - 0.5) * 20, t[1] + 14]); });
+  
+      const grass = [];
+      for (let x = -2800; x < 3000; x += 9 + rnd() * 6) grass.push({ x, h: 10 + rnd() * 24, ph: rnd() * TAU, flower: x > 640 && rnd() < 0.07 });
+      const bushes = [];
+      for (let x = 700; x < 2700; x += 150 + rnd() * 120) bushes.push({ x, r: 30 + rnd() * 34, leaves: Array.from({ length: 34 }, () => [(rnd() - 0.5) * 2.2, -rnd() * 1.3, rnd() * Math.PI, 0.16 + rnd() * 0.12]) });
+      const fronds = [];
+      for (let x = 760; x < 2800; x += 220 + rnd() * 200) fronds.push({ x, ph: rnd() * TAU, blades: Array.from({ length: 6 }, () => [(rnd() - 0.5) * 30, 70 + rnd() * 90, (rnd() - 0.5) * 1.1, 3 + rnd() * 3]) });
+      const rocks = [];
+      for (let x = -2600; x < 560; x += 130 + rnd() * 150) rocks.push({ x, w: 26 + rnd() * 40, h: 12 + rnd() * 22 });
+      const thorns = [];
+      for (let x = -2700; x < 600; x += 40 + rnd() * 50) thorns.push({ x, h: 18 + rnd() * 30, ph: rnd() * TAU });
+      const motes = Array.from({ length: 46 }, () => ({ x: 700 + rnd() * 2000, y: -30 - rnd() * 360, ph: rnd() * TAU, sp: 0.4 + rnd() * 0.8 }));
+      const stars = Array.from({ length: 170 }, () => ({ x: rnd(), y: rnd() * 0.62, r: 0.4 + rnd() * 1.1, ph: rnd() * TAU }));
+      const sparks = Array.from({ length: 30 }, (_, i) => ({ o: i * 37.7, x: (rnd() - 0.5) * 110, sp: 18 + rnd() * 26 }));
+  
+      // ---- screen mapping
+      let W = 0, H = 0, dpr = 1, k = 1, GY = 0, AX = 0.66;
+      const size = () => {
         W = window.innerWidth; H = window.innerHeight;
-        cw = Math.max(64, Math.round(W * RES)); ch = Math.max(64, Math.round(H * RES));
-        c.width = cw; c.height = ch;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+        const phone = W < 760;
+        k = (H / 900) * (phone ? 0.82 : 1.22);
+        GY = H * (phone ? 0.93 : 0.91);
+        AX = phone ? 0.58 : 0.68;
       };
-      const progress = () => {
-        const se = document.scrollingElement || document.documentElement;
-        const max = se.scrollHeight - window.innerHeight;
-        return max > 4 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      };
-      const ease = (x) => x * x * (3 - 2 * x);
+      let cam = 1430;
+      const X = (wx, d = 1) => W * AX + (wx - cam * d) * k;
+      const Y = (wy) => GY + wy * k;
+      const wind = (t, wx, amp) => (Math.sin(t * 0.8 + wx * 0.004) * 0.6 + Math.sin(t * 1.9 + wx * 0.013) * 0.25) * amp;
   
-      let last = 0;
-      const draw = (t) => {
-        if (!reduce) this.raf = requestAnimationFrame(draw);
-        if (t - last < 30) return;                       // ~30 fps is plenty for slow light, and kind to batteries
-        last = t;
-        const p = ease(progress()), s = t * 0.001;
-        const big = Math.max(cw, ch);
-        ctx.clearRect(0, 0, cw, ch);
-        LIGHTS.forEach((L) => {
-          const x = (L.x + L.ox * Math.sin(s * L.sp * 6.283 + L.ph) + L.sx * p) * cw;
-          const y = (L.y + L.oy * Math.cos(s * L.sp * 5.1 + L.ph) + L.sy * p) * ch;
-          const r = L.r * big * (1 + 0.06 * Math.sin(s * L.sp * 4 + L.ph));
-          const [cr, cg, cb] = mix(L.a, L.b, p);
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, `rgba(${cr},${cg},${cb},0.55)`);
-          g.addColorStop(0.45, `rgba(${cr},${cg},${cb},0.22)`);
-          g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-          ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+      // ---- two-bone reach (shoulder -> elbow -> hand)
+      const reach = (sx, sy, tx, ty, a, b) => {
+        let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy);
+        if (d > a + b - 0.5) { const f = (a + b - 0.5) / d; dx *= f; dy *= f; d = a + b - 0.5; }
+        const ang = Math.atan2(dy, dx), cosA = clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1);
+        const A = ang + Math.acos(cosA);
+        return { e: [sx + Math.cos(A) * a, sy + Math.sin(A) * a], h: [sx + dx, sy + dy] };
+      };
+  
+      const limb = (pts, w, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+      };
+  
+      const drawFruit = (x, y, r, bitten, a, P) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2);
+        g.addColorStop(0, rgba(P.fruit, 0.55 * a)); g.addColorStop(1, rgba(P.fruit, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, TAU); ctx.fill();
+        ctx.save();
+        if (bitten) { ctx.beginPath(); ctx.rect(x - r * 4, y - r * 4, r * 8, r * 8); ctx.arc(x + r * 0.95, y - r * 0.2, r * 0.62, 0, TAU, true); ctx.clip('evenodd'); }
+        ctx.fillStyle = rgba(P.fruit, a); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+        ctx.fillStyle = `rgba(255,255,255,${0.75 * a})`; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.28, 0, TAU); ctx.fill();
+        ctx.restore();
+      };
+  
+      // ---- a person, as a paper-cut silhouette. o.hand / o.back are hand targets in the figure's own frame (facing right)
+      const person = (o, t, P, dark) => {
+        const F = o.female;
+        const D = F ? { th: 45, sh: 45, ua: 32, fa: 31, hipW: 12.5, shW: 10, waist: 7, torso: 55, leg: [12, 9], arm: [7.5, 6] }
+                    : { th: 47, sh: 47, ua: 33, fa: 32, hipW: 11, shW: 13, waist: 9.5, torso: 58, leg: [14, 10.5], arm: [9, 7.5] };
+        const col = rgba(P.sil, o.alpha);
+        const breathe = Math.sin(t * 1.6 + o.x * 0.01) * 1.1;
+        const hip = [0, -(D.th + D.sh) + o.kneel * 38];
+        const lean = 0.05 + o.kneel * 0.08 + Math.min(1, o.bow) * 0.08;
+        const sh = [hip[0] + Math.sin(lean) * D.torso, hip[1] - Math.cos(lean) * D.torso - breathe * 0.4];
+        const tilt = Math.min(1, o.bow) * 0.42 - o.look * 0.4;
+        const head = [sh[0] + Math.sin(lean + tilt) * 19, sh[1] - Math.cos(lean + tilt) * 19];
+  
+        ctx.save();
+        ctx.translate(X(o.x), Y(0)); ctx.scale(k * o.face, k);
+  
+        const leg = (i) => {
+          const p = o.ph + i * Math.PI;
+          const swing = o.walk * 0.42 * Math.sin(p), bend = o.walk * 0.6 * Math.max(0, Math.sin(p + 1.3));
+          const thA = mix(swing, i === 0 ? 1.35 : 0.15, o.kneel);
+          const shA = thA - mix(bend, i === 0 ? 1.35 : 1.9, o.kneel);
+          const knee = [hip[0] + Math.sin(thA) * D.th, hip[1] + Math.cos(thA) * D.th];
+          const ank = [knee[0] + Math.sin(shA) * D.sh, knee[1] + Math.cos(shA) * D.sh];
+          limb([hip, knee], D.leg[0], col); limb([knee, ank], D.leg[1], col);
+          limb([ank, [ank[0] + 11, ank[1] + 1]], 6, col);
+        };
+        const arm = (target, front) => {
+          const s0 = [sh[0] + (front ? 2 : -2), sh[1] + 4];
+          const r = reach(s0[0], s0[1], target[0], target[1], D.ua, D.fa);
+          limb([s0, r.e], D.arm[0], col); limb([r.e, r.h], D.arm[1], col);
+          return r.h;
+        };
+  
+        arm(o.back, false);
+        leg(1);
+        // torso
+        ctx.save(); ctx.translate(hip[0], hip[1]); ctx.rotate(lean);
+        const T = D.torso;
+        ctx.fillStyle = col; ctx.beginPath();
+        ctx.moveTo(-D.hipW, 2);
+        ctx.quadraticCurveTo(-D.waist - 1, -T * 0.5, -D.shW, -T - 2);
+        ctx.quadraticCurveTo(0, -T - 7, D.shW, -T - 2);
+        ctx.quadraticCurveTo(D.waist + (F ? 4 : 2), -T * 0.62, D.waist + 1, -T * 0.42);
+        ctx.quadraticCurveTo(D.hipW + 1, -T * 0.2, D.hipW, 2);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+        leg(0);
+        limb([sh, head], 8, col);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(head[0], head[1], 10.5, 0, TAU); ctx.fill();
+        // hair moves with the wind
+        const sway = wind(t, o.x, 1) * 3;
+        ctx.beginPath();
+        if (F) {
+          ctx.moveTo(head[0] + 4, head[1] - 10);
+          ctx.bezierCurveTo(head[0] - 16, head[1] - 14, head[0] - 20 + sway, head[1] + 14, head[0] - 12 + sway * 1.6, head[1] + 44);
+          ctx.quadraticCurveTo(head[0] - 4, head[1] + 20, head[0] + 2, head[1] + 4);
+        } else {
+          ctx.ellipse(head[0] - 2, head[1] - 5, 11.5, 8, -0.3, 0, TAU);
+        }
+        ctx.fill();
+        // garments of leaves, after the fall
+        if (o.leaf > 0.01) {
+          ctx.fillStyle = rgba(mixC(P.sil, P.glow, dark ? 0.28 : 0.3), o.alpha * o.leaf);
+          for (let i = 0; i < 7; i++) {
+            const lx = hip[0] - 13 + i * 4.4, ly = hip[1] + 4 + (i % 2) * 3;
+            ctx.beginPath(); ctx.ellipse(lx, ly, 3.6, 9, (i - 3) * 0.18 + sway * 0.03, 0, TAU); ctx.fill();
+          }
+        }
+        const hand = arm(o.hand, true);
+        if (o.fruit) drawFruit(hand[0] + 3, hand[1] - 2, 6.2, o.fruit.bitten, o.alpha, P);
+        o.head = head; o.sh = sh;                                      // used to aim the mouth
+        ctx.restore();
+        return hand;
+      };
+  
+      // ---- the presence of God, as a figure of light
+      const god = (x, y, a, t, P, dark) => {
+        if (a < 0.01) return;
+        const sx = X(x), sy = Y(y) + Math.sin(t * 1.3) * 4 * k;
+        ctx.save();
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        const aura = ctx.createRadialGradient(sx, sy - 150 * k, 0, sx, sy - 150 * k, 340 * k);
+        aura.addColorStop(0, rgba(P.glow, (dark ? 0.42 : 0.5) * a));
+        aura.addColorStop(0.45, rgba(P.glow, 0.14 * a));
+        aura.addColorStop(1, rgba(P.glow, 0));
+        ctx.fillStyle = aura; ctx.fillRect(sx - 360 * k, sy - 500 * k, 720 * k, 720 * k);
+        for (let i = 0; i < 16; i++) {                                 // slow turning rays
+          const an = i / 16 * TAU + t * 0.05, L = 560 * k;
+          ctx.fillStyle = rgba(P.god, (dark ? 0.05 : 0.11) * a);
+          ctx.beginPath(); ctx.moveTo(sx, sy - 150 * k);
+          ctx.lineTo(sx + Math.cos(an - 0.03) * L, sy - 150 * k + Math.sin(an - 0.03) * L);
+          ctx.lineTo(sx + Math.cos(an + 0.03) * L, sy - 150 * k + Math.sin(an + 0.03) * L);
+          ctx.fill();
+        }
+        ctx.translate(sx, sy); ctx.scale(k, k);
+        const robe = ctx.createLinearGradient(0, -230, 0, 0);
+        robe.addColorStop(0, rgba(P.god, 0.98 * a)); robe.addColorStop(0.7, rgba(P.god, 0.75 * a)); robe.addColorStop(1, rgba(P.god, 0));
+        ctx.shadowColor = rgba(P.glow, a); ctx.shadowBlur = 38;
+        ctx.fillStyle = robe;
+        ctx.beginPath(); ctx.arc(0, -214, 14, 0, TAU); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-20, -194); ctx.quadraticCurveTo(0, -204, 20, -194);
+        ctx.quadraticCurveTo(30, -110, 46 + Math.sin(t * 1.1) * 3, -4);
+        ctx.quadraticCurveTo(0, 6, -46 + Math.sin(t * 1.1 + 1) * 3, -4);
+        ctx.quadraticCurveTo(-30, -110, -20, -194);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        sparks.forEach((p) => {                                        // light rising from the hem
+          const yy = -((t * p.sp + p.o) % 240), fade = 1 - (-yy) / 240;
+          ctx.fillStyle = rgba(P.god, 0.8 * a * fade);
+          ctx.beginPath(); ctx.arc(p.x * (0.6 + fade * 0.4) + Math.sin(t + p.o) * 6, yy, 1.6, 0, TAU); ctx.fill();
         });
-        // a gentle light that follows the pointer
-        mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-        mouse.on += ((mouse.active ? 1 : 0) - mouse.on) * 0.04;
-        if (mouse.on > 0.01) {
-          const mx = mouse.x * cw, my = mouse.y * ch, mr = big * 0.22;
-          const g = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
-          g.addColorStop(0, `rgba(160,140,255,${0.32 * mouse.on})`);
-          g.addColorStop(1, 'rgba(160,140,255,0)');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+        ctx.restore();
+      };
+  
+      // ---- one frame of the story at progress s (0..1) and time t (seconds)
+      const state = { s: 0, ax: 0, ex: 0, wA: 0, wE: 0 };
+      const render = (s, t) => {
+        const dark = !!this.dark, P = dark ? PAL.dark : PAL.light;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  
+        // story timeline
+        const fall = seg(s, 0.5, 0.62), dusk = seg(s, 0.8, 1), grace = seg(s, 0.62, 0.7);
+        const walkOut = seg(s, 0.8, 0.95);
+        const eveX = mix(mix(1372, 1345, seg(s, 0.57, 0.61)), -150, walkOut);
+        const adamX = mix(mix(mix(640, 1275, seg(s, 0.37, 0.46)), 1250, seg(s, 0.57, 0.61)), -255, walkOut);
+        const godX = mix(mix(1770, 1470, seg(s, 0.74, 0.8)), -60, walkOut);
+        const godY = mix(-430, 0, seg(s, 0.62, 0.7));
+        cam = mix(mix(mix(1430, 1360, seg(s, 0.36, 0.44)), 1500, seg(s, 0.62, 0.7)), eveX + 70, seg(s, 0.77, 0.82));
+  
+        // sky
+        const top = mixC(P.top, P.mid, fall * 0.35), mid = mixC(P.mid, mixC(P.mid, P.low, 0.6), fall * 0.5), low = mixC(P.low, P.mid, dusk * 0.7);
+        const sky = ctx.createLinearGradient(0, 0, 0, GY);
+        sky.addColorStop(0, rgba(top)); sky.addColorStop(0.55, rgba(mid)); sky.addColorStop(1, rgba(low));
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  
+        if (P.star) stars.forEach((st) => {
+          const a = (0.35 + 0.65 * dusk + 0.25 * fall) * (0.55 + 0.45 * Math.sin(t * 1.3 + st.ph));
+          ctx.fillStyle = `rgba(235,230,255,${a * 0.8})`; ctx.beginPath(); ctx.arc(st.x * W, st.y * GY, st.r, 0, TAU); ctx.fill();
+        });
+        // sun by day, moon by night: it dims after the fall and sinks at dusk
+        const ox = W * 0.84, oy = H * (0.18 + dusk * 0.1), oa = 1 - fall * 0.5;
+        const og = ctx.createRadialGradient(ox, oy, 0, ox, oy, 220 * k);
+        og.addColorStop(0, rgba(P.orb, 0.85 * oa)); og.addColorStop(0.12, rgba(P.orb, 0.5 * oa)); og.addColorStop(1, rgba(P.orb, 0));
+        ctx.fillStyle = og; ctx.fillRect(ox - 240 * k, oy - 240 * k, 480 * k, 480 * k);
+        ctx.fillStyle = rgba(P.orb, oa); ctx.beginPath(); ctx.arc(ox, oy, 26 * k, 0, TAU); ctx.fill();
+        // Eden's light falling through the air
+        const beams = (1 - fall) * (1 - walkOut);
+        if (beams > 0.01) {
+          ctx.save(); ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+          for (let i = 0; i < 5; i++) {
+            const bx = W * (0.5 + i * 0.12) + Math.sin(t * 0.2 + i) * 20;
+            const g = ctx.createLinearGradient(bx, 0, bx - W * 0.25, GY);
+            g.addColorStop(0, rgba(dark ? P.glow : [255, 255, 255], (dark ? 0.05 : 0.22) * beams)); g.addColorStop(1, rgba(P.top, 0));
+            ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - 30, 0); ctx.lineTo(bx + 30, 0); ctx.lineTo(bx - W * 0.25 + 90, GY); ctx.lineTo(bx - W * 0.25 - 40, GY); ctx.fill();
+          }
+          ctx.restore();
+        }
+  
+        // far mountains and nearer hills (parallax)
+        const ridge = (d, base, amp, f1, f2, colr, a) => {
+          ctx.fillStyle = rgba(colr, a); ctx.beginPath(); ctx.moveTo(0, H);
+          for (let sx = 0; sx <= W + 8; sx += 8) {
+            const wx = cam * d + (sx - W * AX) / k;
+            ctx.lineTo(sx, Y(-base - amp * (0.6 * Math.sin(wx * f1 + 1.3) + 0.4 * Math.sin(wx * f2 + 4.1))));
+          }
+          ctx.lineTo(W, H); ctx.fill();
+        };
+        ridge(0.18, 230, 70, 0.0021, 0.0053, P.far, 0.9);
+        ridge(0.45, 110, 40, 0.0037, 0.011, P.hill, dark ? 1 : 0.75);
+        const haze = ctx.createLinearGradient(0, Y(-160), 0, GY);
+        haze.addColorStop(0, rgba(low, 0)); haze.addColorStop(1, rgba(low, 0.55));
+        ctx.fillStyle = haze; ctx.fillRect(0, Y(-160), W, GY - Y(-160));
+  
+        // bushes of the garden
+        ctx.fillStyle = rgba(mixC(P.hill, P.sil, dark ? 0.55 : 0.62), 0.95);
+        ctx.beginPath();
+        bushes.forEach((b) => {
+          const sx = X(b.x, 0.85); if (sx < -200 || sx > W + 200) return;
+          b.leaves.forEach(([lx, ly, lr, ls]) => {
+            const sw = wind(t, b.x, 3) * (-ly) * k, px = sx + lx * b.r * k + sw, py = GY + ly * b.r * k;
+            ctx.moveTo(px + ls * b.r * k, py); ctx.ellipse(px, py, ls * b.r * k, ls * b.r * 0.42 * k, lr + Math.sin(t * 1.4 + lx * 5) * 0.12, 0, TAU);
+          });
+        });
+        ctx.fill();
+  
+        // the flaming sword that guards the way back
+        const gate = seg(s, 0.84, 0.9);
+        if (gate > 0.01) {
+          const gx = X(560), gy0 = Y(-130), wv = (Math.abs(Math.cos(t * 1.4)) * 9 + 2) * k;
+          ctx.save(); ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+          const fg = ctx.createRadialGradient(gx, gy0, 0, gx, gy0, 160 * k);
+          fg.addColorStop(0, rgba(P.glow, 0.5 * gate)); fg.addColorStop(1, rgba(P.glow, 0));
+          ctx.fillStyle = fg; ctx.fillRect(gx - 170 * k, gy0 - 170 * k, 340 * k, 340 * k);
+          ctx.fillStyle = rgba(P.god, 0.95 * gate);
+          ctx.beginPath(); ctx.moveTo(gx, gy0 - 120 * k); ctx.lineTo(gx + wv, gy0); ctx.lineTo(gx, gy0 + 100 * k); ctx.lineTo(gx - wv, gy0); ctx.fill();
+          ctx.restore();
+        }
+  
+        // the tree of the knowledge of good and evil
+        const tx0 = X(TREE_X), ty0 = Y(0);
+        const sway = (wy) => wind(t, TREE_X, 1 + fall * 1.5) * Math.pow(Math.abs(wy) / 400, 1.5) * 14;
+        ctx.save(); ctx.translate(tx0, ty0); ctx.scale(k, k);
+        ctx.strokeStyle = rgba(P.sil); ctx.lineCap = 'round';
+        tree.segs.forEach(([x1, y1, x2, y2, w]) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1 + sway(y1), y1); ctx.lineTo(x2 + sway(y2), y2); ctx.stroke(); });
+        ctx.fillStyle = rgba(mixC(P.sil, P.hill, dark ? 0.15 : 0.12));
+        ctx.beginPath();
+        tree.leaves.forEach((l) => { const sx = l.x + sway(l.y) + Math.sin(t * 2 + l.r * 9) * 1.2; ctx.moveTo(sx + l.s, l.y); ctx.ellipse(sx, l.y, l.s, l.s * 0.45, l.r + Math.sin(t * 1.5 + l.x) * 0.15, 0, TAU); });
+        ctx.fill();
+        tree.fruits.forEach(([fx, fy], i) => drawFruit(fx + sway(fy), fy + Math.sin(t * 1.2 + i) * 1.5, 6, false, 1 - fall * 0.5, P));
+        if (s < 0.255) drawFruit(FRUIT[0] + sway(FRUIT[1]), FRUIT[1] + Math.sin(t * 1.4) * 1.6, 6.6, false, 1, P);
+        ctx.restore();
+  
+        // the serpent: coiled high, slides down beside the fruit, speaks, then slips away
+        const sp = seg(s, 0.08, 0.18) * (1 - seg(s, 0.53, 0.6)), sa = 1 - seg(s, 0.56, 0.62);
+        if (sa > 0.01) {
+          const A = [[40, -300], [-10, -345], [-62, -300], [-44, -334]];
+          const B = [[22, -250], [-24, -160], [-86, -262], [-80, -222]];
+          const Q = A.map((p, i) => mix2(p, B[i], sp));
+          const talk = Math.sin(t * 2.1) * 4 * sp;
+          Q[3] = [Q[3][0] + talk, Q[3][1] + Math.cos(t * 1.7) * 3 * sp];
+          const pt = (u) => {
+            const v = 1 - u;
+            const x = v * v * v * Q[0][0] + 3 * v * v * u * Q[1][0] + 3 * v * u * u * Q[2][0] + u * u * u * Q[3][0];
+            const y = v * v * v * Q[0][1] + 3 * v * v * u * Q[1][1] + 3 * v * u * u * Q[2][1] + u * u * u * Q[3][1];
+            const ond = Math.sin(u * 15 - t * 2.4) * 4 * (1 - u);
+            return [x + ond * 0.6 + sway(y), y + ond];
+          };
+          ctx.save(); ctx.translate(tx0, ty0); ctx.scale(k, k);
+          ctx.strokeStyle = rgba(P.sil, sa); ctx.lineCap = 'round';
+          let prev = pt(0);
+          for (let i = 1; i <= 40; i++) {
+            const u = i / 40, p = pt(u);
+            ctx.lineWidth = 2.4 + 7 * u * (1.15 - u);
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); prev = p;
+          }
+          const h0 = pt(0.97), h1 = pt(1), ang = Math.atan2(h1[1] - h0[1], h1[0] - h0[0]);
+          ctx.fillStyle = rgba(P.sil, sa);
+          ctx.beginPath(); ctx.ellipse(h1[0], h1[1], 9, 5.5, ang, 0, TAU); ctx.fill();
+          ctx.fillStyle = rgba(P.glow, 0.9 * sa); ctx.beginPath(); ctx.arc(h1[0] + Math.cos(ang) * 3, h1[1] + Math.sin(ang) * 3 - 2, 1.4, 0, TAU); ctx.fill();
+          if (Math.sin(t * 3.1) > 0.8) {                               // the tongue
+            const tx = h1[0] + Math.cos(ang) * 9, ty = h1[1] + Math.sin(ang) * 9;
+            ctx.strokeStyle = rgba(P.glow, sa); ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(ang) * 8, ty + Math.sin(ang) * 8);
+            ctx.lineTo(tx + Math.cos(ang - 0.4) * 12, ty + Math.sin(ang - 0.4) * 12);
+            ctx.moveTo(tx + Math.cos(ang) * 8, ty + Math.sin(ang) * 8); ctx.lineTo(tx + Math.cos(ang + 0.4) * 12, ty + Math.sin(ang + 0.4) * 12);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+  
+        // God's light, behind the people
+        god(godX, godY, grace, t, P, dark);
+  
+        // Eve and Adam
+        const eat = () => 0.5 - 0.5 * Math.cos(t * TAU / 2.6), eatOn = (a, b) => seg(s, a, a + 0.02) * (1 - seg(s, b - 0.02, b));
+        const kneel = seg(s, 0.66, 0.7) * (1 - seg(s, 0.74, 0.78));
+        const bow = Math.min(1, seg(s, 0.57, 0.61) * (1 - seg(s, 0.74, 0.78)) + kneel * 0.4);
+        const leaf = seg(s, 0.58, 0.62);
+        // walking only while they actually move, so a paused scroll leaves them standing and breathing
+        state.wE += (clamp(Math.abs(eveX - state.ex) * 0.35) - state.wE) * 0.2; state.ex = eveX;
+        state.wA += (clamp(Math.abs(adamX - state.ax) * 0.35) - state.wA) * 0.2; state.ax = adamX;
+  
+        const faceE = mix(mix(mix(1, -1, seg(s, 0.39, 0.42)), 1, seg(s, 0.59, 0.62)), -1, seg(s, 0.77, 0.8));
+        const faceA = mix(1, -1, seg(s, 0.77, 0.8));
+        const holdE = [18, -125], rest = [6, -90], mouth = [16, -160], offer = [46, -138], cross = [6, -138], pray = [17, -92];
+        const fruitLocal = [(FRUIT[0] + TREE_X) - eveX, FRUIT[1]];
+        let hE = rest;
+        hE = mix2(hE, fruitLocal, seg(s, 0.18, 0.24));
+        hE = mix2(hE, holdE, seg(s, 0.26, 0.3));
+        hE = mix2(hE, mouth, eatOn(0.29, 0.39) * eat());
+        hE = mix2(hE, offer, seg(s, 0.45, 0.49));
+        hE = mix2(hE, rest, seg(s, 0.5, 0.53));
+        hE = mix2(hE, cross, seg(s, 0.57, 0.61));
+        hE = mix2(hE, pray, seg(s, 0.66, 0.7));
+        hE = mix2(hE, rest, seg(s, 0.74, 0.78));
+        let bE = mix2([-4, -92], [2, -132], seg(s, 0.57, 0.61));
+        bE = mix2(bE, [19, -90], seg(s, 0.66, 0.7)); bE = mix2(bE, [-4, -92], seg(s, 0.74, 0.78));
+  
+        // where Eve's hand is in the world (Adam reaches for it)
+        const offerWorld = eveX - offer[0];
+        let hA = rest;
+        hA = mix2(hA, [offerWorld - adamX, -138], seg(s, 0.47, 0.495));
+        hA = mix2(hA, holdE, seg(s, 0.5, 0.52));
+        hA = mix2(hA, mouth, eatOn(0.52, 0.575) * eat());
+        hA = mix2(hA, rest, seg(s, 0.565, 0.58));
+        hA = mix2(hA, cross, seg(s, 0.57, 0.61));
+        hA = mix2(hA, pray, seg(s, 0.66, 0.7));
+        hA = mix2(hA, rest, seg(s, 0.74, 0.78));
+        let bA = mix2([-4, -92], [2, -132], seg(s, 0.57, 0.61));
+        bA = mix2(bA, [19, -90], seg(s, 0.66, 0.7)); bA = mix2(bA, [-4, -92], seg(s, 0.74, 0.78));
+        // at the very end she rests her head toward him
+        const endLean = seg(s, 0.96, 1);
+  
+        const look = seg(s, 0.06, 0.12) * (1 - seg(s, 0.26, 0.3));
+        person({ x: adamX, face: faceA, ph: adamX * 0.055 * faceA, walk: state.wA, kneel, bow, look: 0, female: false, leaf,
+                 hand: hA, back: bA, alpha: seg(s, 0.355, 0.39), fruit: s > 0.497 && s < 0.565 ? { bitten: true } : null }, t, P, dark);
+        person({ x: eveX, face: faceE, ph: eveX * 0.055 * faceE, walk: state.wE, kneel, bow: bow + endLean * 0.3, look, female: true, leaf,
+                 hand: hE, back: bE, alpha: 1, fruit: s > 0.255 && s < 0.497 ? { bitten: s > 0.305 } : null }, t, P, dark);
+  
+        // ground: the garden's grass and flowers, and outside it, thorns and stone
+        ctx.fillStyle = rgba(P.sil);
+        ctx.beginPath(); ctx.moveTo(0, H);
+        for (let sx = 0; sx <= W + 8; sx += 8) { const wx = cam + (sx - W * AX) / k; ctx.lineTo(sx, Y(Math.sin(wx * 0.004) * 6 + Math.sin(wx * 0.017) * 2.5)); }
+        ctx.lineTo(W, H); ctx.fill();
+        ctx.strokeStyle = rgba(P.sil); ctx.lineCap = 'round'; ctx.lineWidth = 2 * k;
+        ctx.beginPath();
+        grass.forEach((g) => {
+          const sx = X(g.x); if (sx < -20 || sx > W + 20 || g.x < 600) return;
+          const bend = wind(t, g.x, 1 + fall) * 6 + Math.sin(t * 2 + g.ph) * 1.5;
+          ctx.moveTo(sx, Y(2)); ctx.quadraticCurveTo(sx + bend * 0.4 * k, Y(-g.h * 0.5), sx + bend * k, Y(-g.h));
+        });
+        ctx.stroke();
+        grass.forEach((g) => {
+          if (!g.flower || g.x < 640) return; const sx = X(g.x); if (sx < -20 || sx > W + 20) return;
+          const bend = wind(t, g.x, 1 + fall) * 6;
+          ctx.fillStyle = rgba(P.glow, (dark ? 0.85 : 0.7) * (1 - fall * 0.6)); ctx.beginPath(); ctx.arc(sx + bend * k, Y(-g.h - 2), 2.6 * k, 0, TAU); ctx.fill();
+        });
+        ctx.strokeStyle = rgba(P.sil); ctx.lineWidth = 1.6 * k; ctx.beginPath();
+        thorns.forEach((th) => {
+          const sx = X(th.x); if (sx < -40 || sx > W + 40) return;
+          const b = wind(t, th.x, 1.6) * 3 * k;
+          ctx.moveTo(sx, Y(2)); ctx.lineTo(sx + b, Y(-th.h));
+          ctx.moveTo(sx + b * 0.5, Y(-th.h * 0.5)); ctx.lineTo(sx + b * 0.5 + 8 * k, Y(-th.h * 0.5 - 7));
+          ctx.moveTo(sx + b * 0.7, Y(-th.h * 0.7)); ctx.lineTo(sx + b * 0.7 - 7 * k, Y(-th.h * 0.7 - 6));
+        });
+        ctx.stroke();
+        ctx.fillStyle = rgba(P.sil);
+        rocks.forEach((r) => { const sx = X(r.x); if (sx < -80 || sx > W + 80) return; ctx.beginPath(); ctx.ellipse(sx, Y(0), r.w * k, r.h * k, 0, Math.PI, TAU); ctx.fill(); });
+  
+        // drifting points of light in the garden
+        ctx.save(); ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        motes.forEach((m) => {
+          const sx = X(m.x + Math.sin(t * m.sp * 0.5 + m.ph) * 30, 0.95), sy = Y(m.y + Math.cos(t * m.sp * 0.7 + m.ph) * 16);
+          if (sx < -20 || sx > W + 20) return;
+          const a = (0.5 + 0.5 * Math.sin(t * 2 * m.sp + m.ph)) * (1 - fall * 0.7) * (dark ? 0.9 : 0.55);
+          const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 7 * k);
+          g.addColorStop(0, rgba(P.glow, a)); g.addColorStop(1, rgba(P.glow, 0));
+          ctx.fillStyle = g; ctx.fillRect(sx - 8 * k, sy - 8 * k, 16 * k, 16 * k);
+        });
+        ctx.restore();
+  
+        // tall fronds close to the eye give the garden depth
+        ctx.fillStyle = rgba(P.fore);
+        ctx.beginPath();
+        fronds.forEach((f) => {
+          const sx = X(f.x, 1.3); if (sx < -200 || sx > W + 200) return;
+          const sw = wind(t, f.x, 1 + fall) * 10 + Math.sin(t * 0.9 + f.ph) * 4;
+          f.blades.forEach(([bx, bh, lean, bw]) => {
+            const x0 = sx + bx * k, h = bh * k * 1.2, tipX = x0 + (lean * bh * 0.6 + sw) * k, tipY = H - h;
+            ctx.moveTo(x0 - bw * k, H + 2);
+            ctx.quadraticCurveTo(x0 + (lean * bh * 0.2) * k - bw * k, H - h * 0.55, tipX, tipY);
+            ctx.quadraticCurveTo(x0 + (lean * bh * 0.2) * k + bw * k, H - h * 0.5, x0 + bw * k, H + 2);
+          });
+        });
+        ctx.fill();
+  
+        // the fall: a cooler, heavier air settles over everything
+        if (fall > 0.01) {
+          const v = ctx.createRadialGradient(W * 0.6, H * 0.5, Math.min(W, H) * 0.3, W * 0.6, H * 0.5, Math.max(W, H) * 0.85);
+          v.addColorStop(0, rgba(P.sil, 0)); v.addColorStop(1, rgba(P.sil, (dark ? 0.45 : 0.16) * fall * (1 - grace * 0.6)));
+          ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
         }
       };
   
-      this.onResize = () => { build(); last = 0; if (reduce) draw(performance.now()); };
-      this.onMove = (e) => { mouse.tx = e.clientX / W; mouse.ty = e.clientY / H; mouse.active = true; };
-      this.onLeave = () => { mouse.active = false; };
+      // ---- drive it: progress follows the scroll (smoothed both ways); time keeps the moment alive
+      const progress = () => {
+        const se = document.scrollingElement || document.documentElement;
+        const max = se.scrollHeight - window.innerHeight;
+        return max > 4 ? clamp(window.scrollY / max) : 0;
+      };
+      let last = 0;
+      const loop = (now) => {
+        this.raf = requestAnimationFrame(loop);
+        const dt = Math.min(64, now - (last || now)); last = now;
+        const target = progress();
+        state.s += (target - state.s) * (1 - Math.exp(-dt / 260));
+        render(state.s, now / 1000);
+      };
+      this.onResize = () => { size(); if (reduce) render(progress(), 0); };
       window.addEventListener('resize', this.onResize);
-      window.addEventListener('pointermove', this.onMove);
-      document.addEventListener('pointerleave', this.onLeave);
-      if (reduce) window.addEventListener('scroll', this.onScroll = () => { last = 0; draw(performance.now()); }, { passive: true });
-      build();
-      if (reduce) draw(1000); else this.raf = requestAnimationFrame(draw);
+      size();
+      if (reduce) {
+        this.onScroll = () => render(progress(), 0);
+        window.addEventListener('scroll', this.onScroll, { passive: true });
+        state.s = progress(); render(state.s, 0);
+        return;
+      }
+      state.s = progress();
+      this.raf = requestAnimationFrame(loop);
+    }
+  
+    componentDidMount() {
+      this.initTheme();
+      this.startIntro();
+      this.startStory();
   
       // the header stays fully clear over the hero, and frosts only once content starts passing under it
       const head = this.navEl && this.navEl.closest('header');
@@ -800,17 +1078,16 @@ a{color:#16181D}a:hover{color:#2B50E8}
   
     componentWillUnmount() {
       if (this.endIntro) this.endIntro();
-      this.stopViz();
       cancelAnimationFrame(this.raf);
       window.removeEventListener('resize', this.onResize);
-      window.removeEventListener('pointermove', this.onMove);
-      document.removeEventListener('pointerleave', this.onLeave);
       if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
       if (this.onHeadScroll) window.removeEventListener('scroll', this.onHeadScroll);
+      if (this.themeSw) this.themeSw.removeEventListener('click', this.onThemeClick);
+      if (this.themeMQ) { if (this.themeMQ.removeEventListener) this.themeMQ.removeEventListener('change', this.onSystemTheme); else this.themeMQ.removeListener(this.onSystemTheme); }
     }
   
     renderVals() {
-      return { setCanvas: this.setCanvas, setIntro: this.setIntro, setNav: this.setNav, setName: this.setName, setViz: this.setViz };
+      return { setCanvas: this.setCanvas, setIntro: this.setIntro, setNav: this.setNav, setName: this.setName };
     }
   }
   
