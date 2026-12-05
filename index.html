@@ -288,8 +288,8 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
             </mask>
           </defs>
           <g data-g>
-            <text data-ink text-anchor="middle" dominant-baseline="central" fill="${INK}" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" mask="url(#a-mInk)"></text>
-            <text data-wet text-anchor="middle" dominant-baseline="central" fill="${WET}" stroke="${WET}" stroke-linejoin="round" stroke-linecap="round" mask="url(#a-mWet)" opacity="0"></text>
+            <text data-ink text-anchor="middle" dominant-baseline="central" style="fill:var(--pen);stroke:var(--pen)" stroke-linejoin="round" stroke-linecap="round" mask="url(#a-mInk)"></text>
+            <text data-wet text-anchor="middle" dominant-baseline="central" style="fill:var(--pen-wet);stroke:var(--pen-wet)" stroke-linejoin="round" stroke-linecap="round" mask="url(#a-mWet)" opacity="0"></text>
           </g>
         </svg>
         <div data-clock aria-hidden="true" style="position:absolute;left:0;right:0;top:0;padding:clamp(28px,7vh,72px) 24px 0;text-align:center;color:var(--ink)">
@@ -456,7 +456,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         const cfs = Math.max(34, Math.min(W * 0.06, H * 0.12, 84)) * st.fit;   // same size as the greetings
         const cj = document.createElement('div');
         cj.setAttribute('aria-hidden', 'true'); cj.textContent = 'Jack';
-        Object.assign(cj.style, { position: 'fixed', left: '0', top: '0', zIndex: '80', pointerEvents: 'none', font: `400 ${cfs}px/1.3 ${PAC.f}`, color: INK, whiteSpace: 'nowrap' });
+        Object.assign(cj.style, { position: 'fixed', left: '0', top: '0', zIndex: '80', pointerEvents: 'none', font: `400 ${cfs}px/1.3 ${PAC.f}`, color: 'var(--pen)', whiteSpace: 'nowrap' });
         document.body.appendChild(cj); this.flyEls.push(cj);
         cj.style.left = (W / 2 - cj.offsetWidth / 2) + 'px';
         cj.style.top = (H * CY - cj.offsetHeight / 2) + 'px';
@@ -499,7 +499,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
             if (isJack) {
               const sc = document.createElement('span');
               sc.textContent = src[i].ch;
-              Object.assign(sc.style, { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', font: `400 ${cfs / s0}px/${sR.height / s0}px ${PAC.f}`, color: INK, whiteSpace: 'pre' });
+              Object.assign(sc.style, { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', font: `400 ${cfs / s0}px/${sR.height / s0}px ${PAC.f}`, color: 'var(--pen)', whiteSpace: 'pre' });
               fl.appendChild(sc);
               sc.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.68 }, { opacity: 0, offset: 1 }], opt);
               serif.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.68 }, { opacity: 1, offset: 1 }], opt);
