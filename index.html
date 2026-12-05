@@ -225,8 +225,13 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       if (this.introActive) return;
       this.introActive = true;
       const idle = !!opts.idle;                      // true when it returns after a quiet spell
+      if (!idle && !location.hash) {
+        try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
       if (!root.querySelector('[data-frost]')) root.insertAdjacentHTML('afterbegin', '<div data-frost aria-hidden="true" class="a-frost"></div>');
       root.style.display = 'block';
+      root.style.pointerEvents = '';
   
       // four hands for the Latin-script languages, used selectively; other scripts keep their own lettering
       const PAC = { f: "'Pacifico', cursive", w: 0 };                                   // round, confident script
@@ -428,6 +433,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       const exit = () => {
         if (st.exiting) return;
         st.exiting = true; detach();
+        root.style.pointerEvents = 'none';
         (this.introTimers || []).forEach(clearTimeout);
         cancelAnimationFrame(this.maskRaf);
         this.flyEls = [];
@@ -533,9 +539,13 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         ];
       };
   
-      let ty = null;
-      const onWheel = (e) => { if (e.deltaY > 4) exit(); };
-      const onKey = (e) => { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); exit(); } };
+      let ty = null, armedAt = performance.now() + (idle ? 700 : 1200);
+      const onWheel = (e) => {
+        const now = performance.now();
+        if (now < armedAt) { armedAt = Math.max(armedAt, now + 260); return; }   // a stream of leftover momentum keeps pushing this back
+        if (e.deltaY > 4) exit();
+      };
+      const onKey = (e) => { if (performance.now() < armedAt - 900) return; if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); exit(); } };
       const onTs = (e) => { ty = e.touches[0].clientY; };
       const onTm = (e) => { if (ty !== null && ty - e.touches[0].clientY > 24) exit(); };
       const detach = () => {
