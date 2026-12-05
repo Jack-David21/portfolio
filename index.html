@@ -33,7 +33,7 @@ body,.a-card,.a-pill,.a-btn{transition:background-color .6s ease,color .6s ease,
 .a-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .a-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s ease}
 .a-switch[aria-checked="true"] .a-knob{transform:translateX(16px);box-shadow:inset -5px -3px 0 0 #C9BEFF,0 1px 3px rgba(0,0,0,0.35)}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 .a-hero{position:relative}
@@ -218,10 +218,15 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
     }
   
     // ---------- first-visit intro: "Hello, I'm Jack" handwritten on paper in 25 languages ----------
-    startIntro() {
+    startIntro(opts = {}) {
       const root = this.introEl, nameEl = this.nameEl, navEl = this.navEl;
       if (!root) return;
       if (!nameEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { root.style.display = 'none'; return; }
+      if (this.introActive) return;
+      this.introActive = true;
+      const idle = !!opts.idle;                      // true when it returns after a quiet spell
+      if (!root.querySelector('[data-frost]')) root.insertAdjacentHTML('afterbegin', '<div data-frost aria-hidden="true" class="a-frost"></div>');
+      root.style.display = 'block';
   
       // four hands for the Latin-script languages, used selectively; other scripts keep their own lettering
       const PAC = { f: "'Pacifico', cursive", w: 0 };                                   // round, confident script
@@ -305,8 +310,12 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       const html = document.documentElement, prevHtml = html.style.overflow, prevBody = document.body.style.overflow;
       html.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
       const unlock = () => { html.style.overflow = prevHtml; document.body.style.overflow = prevBody; };
-      if (navEl) navEl.style.opacity = '0';
-      nameEl.style.visibility = 'hidden';
+      const hideHeader = () => {
+        if (navEl) { navEl.getAnimations().forEach((a) => a.cancel()); navEl.style.opacity = '0'; }
+        nameEl.getAnimations().forEach((a) => a.cancel());
+        nameEl.style.visibility = 'hidden';
+      };
+      if (!idle) hideHeader();
   
       let W = 0, H = 0;
       const CY = 0.5;
@@ -419,6 +428,8 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       const exit = () => {
         if (st.exiting) return;
         st.exiting = true; detach();
+        (this.introTimers || []).forEach(clearTimeout);
+        cancelAnimationFrame(this.maskRaf);
         this.flyEls = [];
         svg.animate([{ opacity: svg.style.opacity || 1, filter: 'blur(0px)', transform: 'translateY(0px)' },
                      { opacity: 0, filter: 'blur(6px)', transform: 'translateY(-14px)' }], { duration: 700, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
@@ -440,7 +451,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         // 2. rack focus: only now does the frost clear and the home page come sharply into view
         const clear = frost.animate([{ backdropFilter: FROST, opacity: 1 }, { backdropFilter: 'blur(0px) saturate(1)', opacity: 0 }],
                                     { duration: 2300, delay: 1100, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
-        clear.onfinish = () => { root.style.display = 'none'; root.innerHTML = ''; };
+        clear.onfinish = () => { root.style.display = 'none'; root.innerHTML = ''; this.introActive = false; if (this.onActivity) this.onActivity(); };
   
         // 3. the letters take flight
         const T0 = 1200, DUR = 1300, STAG = 60, RSTAG = 28, RDELAY = 240;
@@ -540,6 +551,8 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       root.addEventListener('click', exit);
   
       this.endIntro = () => {
+        this.introActive = false;
+        cancelAnimationFrame(this.maskRaf);
         clearInterval(this.clockTimer);
         st.alive = false; detach(); unlock();
         cancelAnimationFrame(this.introRaf);
@@ -547,8 +560,39 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         (this.flyEls || []).forEach((el) => el.remove());
       };
   
-      show(0);
+      if (idle) {
+        // the page dissolves into frost from the corners inward; then the clock and the handwriting return
+        const ENTER = 2000, t0 = performance.now();
+        const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const maskStep = (now) => {
+          if (st.exiting) { frost.style.webkitMaskImage = frost.style.maskImage = ''; return; }
+          const k = Math.min(1, (now - t0) / ENTER), r = 110 - easeIO(k) * 150;     // a clear circle shrinks from past the corners to nothing
+          const m = `radial-gradient(circle farthest-corner at 50% 50%, transparent ${r.toFixed(1)}%, #000 ${(r + 34).toFixed(1)}%)`;
+          frost.style.webkitMaskImage = m; frost.style.maskImage = m;
+          if (k < 1) this.maskRaf = requestAnimationFrame(maskStep); else frost.style.webkitMaskImage = frost.style.maskImage = '';
+        };
+        maskStep(t0);
+        clock.animate([{ opacity: 0, filter: 'blur(10px)', transform: 'translateY(-10px)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
+                      { duration: 1200, delay: ENTER * 0.55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+        this.introTimers = [setTimeout(hideHeader, ENTER * 0.8), setTimeout(() => { if (!st.exiting) show(0); }, ENTER * 0.85)];
+      } else show(0);
       this.introRaf = requestAnimationFrame(frame);
+    }
+  
+    // ---------- after ~28 s with no scrolling, typing, tapping or pointer movement, the greeting returns ----------
+    startIdleWatch() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const IDLE = 28000;
+      const bump = () => {
+        clearTimeout(this.idleTimer);
+        if (this.introActive || document.hidden) return;          // never while the greeting is up or the tab is in the background
+        this.idleTimer = setTimeout(() => { if (!this.introActive && !document.hidden) this.startIntro({ idle: true }); }, IDLE);
+      };
+      this.onActivity = bump;
+      this.idleEvents = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'keydown', 'touchstart'];
+      this.idleEvents.forEach((ev) => window.addEventListener(ev, bump, { passive: true }));
+      document.addEventListener('visibilitychange', bump);
+      bump();
     }
   
     // ---------- theme: follows the system, or the small switch (remembered) ----------
@@ -1097,6 +1141,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
     componentDidMount() {
       this.initTheme();
       this.startIntro();
+      this.startIdleWatch();
       this.startStory();
   
       // the header stays fully clear over the hero, and frosts only once content starts passing under it
@@ -1110,6 +1155,9 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
   
     componentWillUnmount() {
       if (this.endIntro) this.endIntro();
+      clearTimeout(this.idleTimer);
+      if (this.idleEvents) this.idleEvents.forEach((ev) => window.removeEventListener(ev, this.onActivity));
+      document.removeEventListener('visibilitychange', this.onActivity);
       cancelAnimationFrame(this.raf);
       window.removeEventListener('resize', this.onResize);
       window.removeEventListener('orientationchange', this.onResize);
