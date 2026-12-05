@@ -224,7 +224,6 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
       if (!nameEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { root.style.display = 'none'; return; }
       if (this.introActive) return;
       this.introActive = true;
-      this.introLeaving = false;
       const idle = !!opts.idle;                      // true when it returns after a quiet spell
       if (!idle && !location.hash) {
         try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
@@ -435,8 +434,15 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         if (st.exiting) return;
         st.exiting = true; detach();
         root.style.pointerEvents = 'none';
-        unlock();
-        this.introLeaving = true;
+        let lastMove = performance.now();
+        this.noteMove = () => { lastMove = performance.now(); };
+        window.addEventListener('wheel', this.noteMove, { passive: true });
+        window.addEventListener('touchmove', this.noteMove, { passive: true });
+        const tryUnlock = () => {
+          if (performance.now() - lastMove < 350) { this.introTimers.push(setTimeout(tryUnlock, 120)); return; }   // still coasting: wait
+          window.removeEventListener('wheel', this.noteMove); window.removeEventListener('touchmove', this.noteMove);
+          unlock();
+        };
         (this.introTimers || []).forEach(clearTimeout);
         cancelAnimationFrame(this.maskRaf);
         this.flyEls = [];
@@ -458,9 +464,8 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
                    { duration: 720, delay: 320, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' });
   
         // 2. rack focus: only now does the frost clear and the home page come sharply into view
-        // the frost dissolves by fading only: the blur itself never changes, so the GPU never re-blurs the page mid-fade
-        const clear = frost.animate([{ opacity: 1 }, { opacity: 0 }],
-                                    { duration: 1900, delay: 1000, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+        const clear = frost.animate([{ backdropFilter: FROST, opacity: 1 }, { backdropFilter: 'blur(0px) saturate(1)', opacity: 0 }],
+                                    { duration: 2300, delay: 1100, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
         clear.onfinish = () => { root.style.display = 'none'; root.innerHTML = ''; this.introActive = false; if (this.onActivity) this.onActivity(); };
   
         // 3. the letters take flight
@@ -538,7 +543,8 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
               navEl.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' })
                 .onfinish = () => { navEl.style.opacity = '1'; };
             }, last - 300));
-          }, T0)
+          }, T0),
+          setTimeout(() => tryUnlock(), 2200)
         ];
       };
   
@@ -565,6 +571,7 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
   
       this.endIntro = () => {
         this.introActive = false;
+        if (this.noteMove) { window.removeEventListener('wheel', this.noteMove); window.removeEventListener('touchmove', this.noteMove); }
         cancelAnimationFrame(this.maskRaf);
         clearInterval(this.clockTimer);
         st.alive = false; detach(); unlock();
@@ -1130,7 +1137,6 @@ a{color:var(--ink)}@media (hover:hover){a:hover{color:var(--accent)}}
         const dt = Math.min(64, now - (last || now)); last = now;
         const target = progress();
         state.s += (target - state.s) * (1 - Math.exp(-dt / 260));
-        if (this.introActive && !this.introLeaving && now - lastDraw < 66) return;   // under the frost: gentle 15 fps, so the greeting stays silky
         if (lite && now - lastDraw < 31) return;                 // phones and small machines: a calm 30 fps
         const t0 = performance.now();
         render(state.s, now / 1000);
